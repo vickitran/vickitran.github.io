@@ -165,7 +165,7 @@
 
 <style>
 	section { padding: clamp(56px, 6vw, 80px) max(12px, 4vw) 80px; }
-	.wrap { --e: 32px; display: grid; grid-template-columns: minmax(0, 1fr) clamp(250px, 25vw, 318px); gap: clamp(34px, 3.6vw, 58px); align-items: stretch; max-width: 1060px; margin: 0 auto; }
+	.wrap { --e: 26px; display: grid; grid-template-columns: minmax(0, 1fr) clamp(240px, 24vw, 290px); gap: clamp(34px, 3.6vw, 58px); align-items: stretch; max-width: 880px; margin: 0 auto; }
 
 	.quilt { position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-self: start; margin: 0 var(--e) var(--e); }
 	.cloth { position: absolute; z-index: -1; right: calc(var(--e) * -0.36); bottom: calc(var(--e) * -0.36); box-shadow: 0 12px 24px 3px rgba(40, 30, 20, 0.36), 0 3px 5px rgba(40, 30, 20, 0.3); pointer-events: none; }
@@ -186,9 +186,9 @@
 	.sq.on::after { content: 'Click or Enter to read'; position: absolute; left: 50%; bottom: -11px; transform: translate(-50%, 50%) scale(0.885); white-space: nowrap; background: #a83a4b; color: #fff; font-size: 18px; font-weight: 600; line-height: 1; padding: 10px 16px 11px; }
 
 	.side { display: flex; flex-direction: column; gap: 24px; min-width: 0; align-self: start; position: sticky; top: 24px; }
-	.label { position: relative; font-family: var(--font--label); background: #fdfcf9; color: #17191a; min-height: 440px; padding: 26px 26px 22px; box-sizing: border-box; box-shadow: 1px 1px 0 #e6e2d9, 2px 2px 0 #e0dbd1, 3px 3px 0 #d9d4c9, 4px 4px 0 #d2ccc0, 8px 14px 22px rgba(30, 20, 10, 0.22); }
+	.label { position: relative; font-family: var(--font--label); background: #fdfcf9; color: #17191a; min-height: 400px; padding: 24px 24px 20px; box-sizing: border-box; box-shadow: 1px 1px 0 #e6e2d9, 2px 2px 0 #e0dbd1, 3px 3px 0 #d9d4c9, 4px 4px 0 #d2ccc0, 8px 14px 22px rgba(30, 20, 10, 0.22); }
 	.label p { margin: 0; }
-	.label h2 { margin: 0; font-family: inherit; font-size: clamp(22px, 1.9vw, 26px); line-height: 1.16; font-weight: 700; letter-spacing: -0.012em; text-wrap: balance; }
+	.label h2 { margin: 0; font-family: inherit; font-size: 23px; line-height: 1.16; font-weight: 700; letter-spacing: -0.012em; text-wrap: balance; }
 	.label .me h2 { font-size: clamp(24px, 2vw, 28px); }
 	.label h2 em { font-weight: 600; }
 	.dt { font-weight: 400; letter-spacing: 0; white-space: nowrap; }
@@ -197,7 +197,7 @@
 	.med { font-size: 16px; line-height: 1.42; color: #4a4f52; padding-top: 14px; }
 	.txt { font-size: 18px; line-height: 1.5; padding-top: 20px; }
 	.lead { font-size: 19px; line-height: 1.36; font-weight: 500; padding-top: 20px; }
-	.photo { display: block; width: min(178px, 62%); height: auto; margin-top: 24px; }
+	.photo { display: block; width: min(158px, 60%); height: auto; margin-top: 24px; }
 	.pst { padding-bottom: 86px; }
 	.map { position: absolute; right: 30px; bottom: 26px; display: grid; grid-template-columns: repeat(3, 15px); gap: 3px; }
 	.map i, .map b { display: block; height: 15px; box-sizing: border-box; transition: opacity 0.2s; }
@@ -214,7 +214,8 @@
 	.tap { display: none; font-size: 18px; line-height: 1.4; margin: 0; }
 
 	@media (max-width: 860px) {
-		.wrap { --e: 24px; display: block; }
+		.wrap { --e: 20px; display: block; max-width: 460px; }
+		.quilt { margin: 0 auto var(--e); width: min(100% - 2 * var(--e), 360px); }
 		.side { display: contents; }
 		.label { position: sticky; bottom: 10px; z-index: 3; margin: 0 8px; min-height: 0; padding: 16px 18px; }
 		.map, .who { display: none; }
