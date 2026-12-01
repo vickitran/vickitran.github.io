@@ -136,7 +136,7 @@
 				{:else}
 					<div class="me">
 						<h2>Victoria Labmayr</h2>
-						<p class="lead">I work with data and knit. Both involve loops.</p>
+						<p class="lead">I make charts and sweaters. Both start with a pattern.</p>
 						<img
 							class="photo"
 							src="{IMG}/victoria.webp"
