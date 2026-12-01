@@ -1,47 +1,41 @@
 @import '$lib/scss/_mixins.scss';
 
 @mixin base-theme {
-	// ── Victoria Labmayr brand system ─────────────────────────────────────
 
-	// Sage Dark — primary actions, links, headings accent (AAA contrast)
-	@include define-color('primary', #3D5C3A);
-	@include define-color('primary-shade', #A8C2A3);
-	@include define-color('primary-tint', #D4E6D1);
+	@include define-color('primary', #1f86cc);
+	@include define-color('primary-shade', #8cc0e6);
+	@include define-color('primary-tint', #e9f3fa);
 
-	// Rose Dark — accent, highlights, callouts (AAA contrast)
-	@include define-color('secondary', #A8324A);
-	@include define-color('secondary-shade', #E07088);
-	@include define-color('secondary-tint', #FEF2F4);
+	@include define-color('secondary', #a8324a);
+	@include define-color('secondary-shade', #ea5f52);
+	@include define-color('secondary-tint', #fdeeec);
 
-	// Amber — third category
-	@include define-color('yellow', #C47A2B);
+	@include define-color('yellow', #e0a21a);
 
-	// Text: Ink — deep warm near-black
-	@include define-color('text', #1C2B1A);
-	@include define-color('text-shade', #8A8780);
-	@include define-color('text-inverse', #FEFDFB);
-	@include define-color('text-inverse-shade', #D4E6D1);
+	@include define-color('text', #14262b);
+	@include define-color('text-shade', #4b5257);
+	@include define-color('text-inverse', #ffffff);
+	@include define-color('text-inverse-shade', #e9f3fa);
 
-	// Backgrounds: Canvas warm off-white
-	@include define-color('page-background', #F4F2EB);
-	@include define-color('post-page-background', #FEFDFB);
-	@include define-color('card-background', #FEFDFB);
+	@include define-color('page-background', #efede8);
+	@include define-color('post-page-background', #ffffff);
+	@include define-color('card-background', #ffffff);
 
 	// Callouts
-	@include define-color('callout-background', #F4F2EB);
-	@include define-color('callout-background--info', #D4E6D1);
-	@include define-color('callout-accent--info', #3D5C3A);
-	@include define-color('callout-background--warning', #FFF8F0);
-	@include define-color('callout-accent--warning', #C47A2B);
-	@include define-color('callout-background--error', #FEF2F4);
-	@include define-color('callout-accent--error', #A8324A);
-	@include define-color('callout-background--success', #D4E6D1);
-	@include define-color('callout-accent--success', #2A7A6E);
+	@include define-color('callout-background', #f4f6f7);
+	@include define-color('callout-background--info', #e9f3fa);
+	@include define-color('callout-accent--info', #1f86cc);
+	@include define-color('callout-background--warning', #fdf6e6);
+	@include define-color('callout-accent--warning', #e0a21a);
+	@include define-color('callout-background--error', #fdeeec);
+	@include define-color('callout-accent--error', #a8324a);
+	@include define-color('callout-background--success', #e9f3fa);
+	@include define-color('callout-accent--success', #0f9aa0);
 
 	// Code blocks
-	@include define-color('code-background', #1A1F18);
-	@include define-color('code-text', #FEFDFB);
-	@include define-color('code-inline-background', #E5E3DC);
+	@include define-color('code-background', #16222a);
+	@include define-color('code-text', #ffffff);
+	@include define-color('code-inline-background', #eef1f3);
 
 	--color--waves-start: rgba(var(--color--primary-rgb), 0.18);
 	--color--waves-end:   rgba(var(--color--primary-rgb), 0.06);
@@ -51,50 +45,6 @@
 	--image-shadow:      6px 12px 32px rgba(28, 43, 26, 0.07), 1px 3px 8px rgba(28, 43, 26, 0.04);
 }
 
-@mixin dark-theme {
-	// Dark: deep forest ink backgrounds
-	@include define-color('primary', #6B8C65);
-	@include define-color('primary-shade', #3D5C3A);
-	@include define-color('primary-tint', #1C2B1A);
-
-	@include define-color('secondary', #E07088);
-	@include define-color('secondary-shade', #A8324A);
-	@include define-color('secondary-tint', #2A1018);
-
-	@include define-color('yellow', #C47A2B);
-
-	@include define-color('text', #FEFDFB);
-	@include define-color('text-shade', #A8C2A3);
-	@include define-color('text-inverse', #1C2B1A);
-	@include define-color('text-inverse-shade', #3D5C3A);
-
-	@include define-color('page-background', #1C2B1A);
-	@include define-color('post-page-background', #161F15);
-	@include define-color('card-background', #243322);
-
-	@include define-color('callout-background', #243322);
-	@include define-color('callout-background--info', #1E3320);
-	@include define-color('callout-accent--info', #6B8C65);
-	@include define-color('callout-background--warning', #2A2010);
-	@include define-color('callout-accent--warning', #C47A2B);
-	@include define-color('callout-background--error', #2A1018);
-	@include define-color('callout-accent--error', #E07088);
-	@include define-color('callout-background--success', #1A2E28);
-	@include define-color('callout-accent--success', #2A7A6E);
-
-	@include define-color('code-inline-background', #2A3828);
-}
-
 :root {
 	@include base-theme;
-
-	&[data-theme='dark'] {
-		@include dark-theme;
-	}
-
-	&[data-theme='auto'] {
-		@media (prefers-color-scheme: dark) {
-			@include dark-theme;
-		}
-	}
 }

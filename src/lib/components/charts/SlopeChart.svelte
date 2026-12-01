@@ -1,8 +1,8 @@
 <script>
 	import { onMount } from 'svelte';
 	import * as d3 from 'd3';
-	import { colors, categorical, type, spacing } from '$lib/chartUtils/theme.js';
-	import { createSvg, createDataBox, addA11yTable } from '$lib/chartUtils/utils.js';
+	import { colors, categoricalWide, type, spacing } from '$lib/chartUtils/theme.js';
+	import { createSvg, createDataBox, addFurniture, addA11yTable } from '$lib/chartUtils/utils.js';
 
 	export let data;
 
@@ -68,28 +68,7 @@
 
 		const svg = createSvg(container, { width, height, ariaLabel: `${title} — slope chart` });
 
-		// ── Title block ───────────────────────────────────────────────────────────
-
-		svg
-			.append('text')
-			.attr('x', L)
-			.attr('y', 24)
-			.style('font-family', "'Georgia', serif")
-			.style('font-size', `${type.chartTitle}px`)
-			.style('font-weight', 400)
-			.style('fill', colors.ink)
-			.style('line-height', 1.2)
-			.text(title);
-
-		svg
-			.append('text')
-			.attr('x', L)
-			.attr('y', 44)
-			.style('font-family', type.sans)
-			.style('font-size', `${type.chartSubtitle}px`)
-			.style('font-weight', 400)
-			.style('fill', colors.sageDark)
-			.text(subtitle);
+		addFurniture(svg, { width, height, title, subtitle, source });
 
 		// ── Data box ──────────────────────────────────────────────────────────────
 
@@ -159,7 +138,7 @@
 				.attr('text-anchor', 'middle')
 				.style('font-family', type.sans)
 				.style('font-size', `${type.axisLabel}px`)
-				.style('fill', colors.warmGray)
+				.style('fill', colors.slate)
 				.style('letter-spacing', '0.04em')
 				.text(colLabels[i]);
 		});
@@ -178,7 +157,7 @@
 				.attr('x2', width - LABEL_W)
 				.attr('y1', y)
 				.attr('y2', y)
-				.attr('stroke', '#C8C3B8')
+				.attr('stroke', '#c3ccd2')
 				.attr('stroke-width', spacing.gridWidth);
 
 			// Tick mark
@@ -188,7 +167,7 @@
 				.attr('x2', yAxisX)
 				.attr('y1', y)
 				.attr('y2', y)
-				.attr('stroke', colors.warmGray)
+				.attr('stroke', colors.slate)
 				.attr('stroke-width', spacing.axisWidth);
 
 			// Label
@@ -199,7 +178,7 @@
 				.attr('text-anchor', 'start')
 				.style('font-family', type.sans)
 				.style('font-size', `${type.footnote}px`)
-				.style('fill', colors.warmGray)
+				.style('fill', colors.slate)
 				.text(t.toLocaleString());
 		});
 
@@ -208,7 +187,7 @@
 		const colorScale = d3
 			.scaleOrdinal()
 			.domain(data.map((d) => d.label))
-			.range(categorical);
+			.range(categoricalWide);
 
 		function rowColor(d) {
 			return colorScale(d.label);
@@ -277,7 +256,7 @@
 					.attr('text-anchor', 'end')
 					.style('font-family', type.sans)
 					.style('font-size', `${type.axisLabel}px`)
-					.style('fill', col)
+					.style('fill', colors.ink)
 					.text(`${d.label}`);
 			}
 
@@ -290,7 +269,7 @@
 					.attr('text-anchor', 'start')
 					.style('font-family', type.sans)
 					.style('font-size', `${type.axisLabel}px`)
-					.style('fill', col);
+					.style('fill', colors.ink);
 			}
 
 			// Middle column value labels
@@ -302,8 +281,8 @@
 						.attr('y', yScale(d[c]) - DOT_R - 4)
 						.attr('text-anchor', 'middle')
 						.style('font-family', type.sans)
-						.style('font-size', '10px')
-						.style('fill', colors.warmGray);
+						.style('font-size', '13px')
+						.style('fill', colors.slate);
 				});
 			}
 
@@ -364,18 +343,6 @@
 
 		// Background click clears
 		svg.on('click.slope touchstart.slope', () => reset());
-
-		// ── Footer source + byline ────────────────────────────────────────────────
-
-		svg
-			.append('text')
-			.attr('x', L)
-			.attr('y', height - 8)
-			.attr('text-anchor', 'start')
-			.style('font-family', type.sans)
-			.style('font-size', `${type.footnote}px`)
-			.style('fill', colors.warmGray)
-			.text(`Source: ${source}  ·  Victoria Labmayr`);
 
 		// ── A11y table ────────────────────────────────────────────────────────────
 

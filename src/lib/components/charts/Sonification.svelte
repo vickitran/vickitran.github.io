@@ -111,7 +111,7 @@
 			.attr('cx', 14)
 			.attr('cy', 14)
 			.attr('r', 14)
-			.attr('fill', colors.sageDark);
+			.attr('fill', colors.sky);
 
 		playBtn
 			.append('polygon')
@@ -133,7 +133,7 @@
 			.attr('cx', 14)
 			.attr('cy', 14)
 			.attr('r', 14)
-			.attr('fill', colors.warmGray);
+			.attr('fill', colors.slate);
 
 		stopBtn
 			.append('rect')
@@ -150,19 +150,19 @@
 			.attr('x', 78)
 			.attr('y', 19)
 			.style('font-family', type.mono)
-			.style('font-size', '12px')
-			.style('fill', colors.warmGray)
+			.style('font-size', '14px')
+			.style('fill', colors.slate)
 			.text(`0.0 / ${maxTime.toFixed(1)}s`);
 
 		// Hover feedback
 		playBtn
-			.on('mouseenter.hover', () => playCircle.attr('fill', colors.sageMid))
+			.on('mouseenter.hover', () => playCircle.attr('fill', colors.skyMid))
 			.on('mouseleave.hover', () =>
-				playCircle.attr('fill', playing ? colors.roseDark : colors.sageDark)
+				playCircle.attr('fill', playing ? colors.coral : colors.sky)
 			);
 		stopBtn
-			.on('mouseenter.hover', () => stopCircle.attr('fill', colors.sageMid))
-			.on('mouseleave.hover', () => stopCircle.attr('fill', colors.warmGray));
+			.on('mouseenter.hover', () => stopCircle.attr('fill', colors.skyMid))
+			.on('mouseleave.hover', () => stopCircle.attr('fill', colors.slate));
 
 		// --- Chart area ---
 		const chartG = svg.append('g').attr('transform', `translate(${ML}, ${chartTop})`);
@@ -211,8 +211,8 @@
 				.attr('text-anchor', 'end')
 				.attr('dominant-baseline', 'middle')
 				.style('font-family', type.mono)
-				.style('font-size', '10px')
-				.style('fill', colors.warmGray)
+				.style('font-size', '13px')
+				.style('fill', colors.slate)
 				.text(note);
 		});
 
@@ -223,8 +223,8 @@
 				.attr('x', xScale(t))
 				.attr('y', chartH + 14)
 				.attr('text-anchor', 'middle')
-				.style('font-size', '9px')
-				.style('fill', colors.warmGray)
+				.style('font-size', '13px')
+				.style('fill', colors.slate)
 				.text(`${t}s`);
 		});
 
@@ -239,7 +239,7 @@
 			.attr('width', (d) => Math.max(xScale(d.start + d.length) - xScale(d.start), 3))
 			.attr('height', yScale.bandwidth())
 			.attr('rx', spacing.cornerRadius)
-			.attr('fill', colors.sageDark)
+			.attr('fill', colors.sky)
 			.attr('opacity', 0.8);
 
 		// Playhead
@@ -249,7 +249,7 @@
 			.attr('x2', 0)
 			.attr('y1', -2)
 			.attr('y2', chartH + 2)
-			.attr('stroke', colors.roseDark)
+			.attr('stroke', colors.coral)
 			.attr('stroke-width', 1.5)
 			.style('opacity', 0);
 
@@ -261,7 +261,7 @@
 			if (audioCtx.state === 'suspended') audioCtx.resume();
 
 			playing = true;
-			playCircle.attr('fill', colors.roseDark);
+			playCircle.attr('fill', colors.coral);
 			playStartTime = audioCtx.currentTime;
 
 			// Schedule every note
@@ -309,9 +309,9 @@
 
 				bars
 					.attr('fill', (d) => {
-						if (elapsed >= d.start && elapsed <= d.start + d.length) return colors.roseDark;
-						if (elapsed > d.start + d.length) return colors.sageMid;
-						return colors.sageDark;
+						if (elapsed >= d.start && elapsed <= d.start + d.length) return colors.coral;
+						if (elapsed > d.start + d.length) return colors.skyMid;
+						return colors.sky;
 					})
 					.attr('opacity', (d) => {
 						if (elapsed >= d.start && elapsed <= d.start + d.length) return 1;
@@ -346,9 +346,9 @@
 			});
 			scheduledOscs = [];
 
-			playCircle.attr('fill', colors.sageDark);
+			playCircle.attr('fill', colors.sky);
 			playheadLine.style('opacity', 0).attr('x1', 0).attr('x2', 0);
-			bars.attr('fill', colors.sageDark).attr('opacity', 0.8);
+			bars.attr('fill', colors.sky).attr('opacity', 0.8);
 			timeText.text(`0.0 / ${maxTime.toFixed(1)}s`);
 		}
 

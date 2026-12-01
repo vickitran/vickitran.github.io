@@ -5,6 +5,7 @@
 	import EmailIcon from '$lib/icons/socials/email.svelte';
 	import RssIcon from '$lib/icons/rss.svelte';
 	import MastodonIcon from '$lib/icons/socials/mastodon.svelte';
+	import RavelryIcon from '$lib/icons/socials/ravelry.svelte';
 </script>
 
 <div class="socials">
@@ -23,6 +24,14 @@
 		title="Connect on LinkedIn"
 	>
 		<LinkedInIcon />
+	</a>
+	<a
+		href="https://www.ravelry.com/people/knotintotransit"
+		target="_blank"
+		rel="noopener noreferrer"
+		title="See my Ravelry profile"
+	>
+		<RavelryIcon />
 	</a>
 </div>
 

@@ -2976,7 +2976,7 @@
 			.attr('dx', 0)
 			.attr('dy', 0.5)
 			.attr('stdDeviation', 0.8)
-			.attr('flood-color', '#5A0F20')
+			.attr('flood-color', '#8f2a22')
 			.attr('flood-opacity', 0.3);
 
 		// Clip path for map area
@@ -2996,7 +2996,7 @@
 			.attr('y', mapT)
 			.attr('width', mapW)
 			.attr('height', mapH)
-			.attr('fill', colors.canvas) // #F5F0E8 — brand canvas
+			.attr('fill', colors.canvas) // #ffffff — brand canvas
 			.attr('stroke', colors.gridLine)
 			.attr('stroke-width', spacing.axisWidth)
 			.attr('rx', 3);
@@ -3014,7 +3014,7 @@
 				.append('path')
 				.attr('d', line(seg))
 				.attr('fill', 'none')
-				.attr('stroke', '#C4BDB0') // slightly warmer than gridLine, reads as roads
+				.attr('stroke', '#c3ccd2') // slightly warmer than gridLine, reads as roads
 				.attr('stroke-width', 1.2)
 				.attr('stroke-linecap', 'round')
 				.attr('stroke-linejoin', 'round');
@@ -3030,9 +3030,9 @@
 			.attr('cx', (d) => xScale(d[0]))
 			.attr('cy', (d) => yScale(d[1]))
 			.attr('r', 3.5)
-			.attr('fill', colors.roseDark) // #A8324A — brand accent
+			.attr('fill', colors.coral) // #ea5f52 — brand accent
 			.attr('fill-opacity', 0.75)
-			.attr('stroke', '#7A1530')
+			.attr('stroke', '#b8413a')
 			.attr('stroke-width', 0.3)
 			.attr('filter', 'url(#dot-shadow)');
 
@@ -3041,8 +3041,8 @@
 			const [cx, cy] = px([x, y]);
 			const isBroad = id === 7;
 			const sz = isBroad ? 10 : 6;
-			const fill = isBroad ? colors.ink : colors.sageDark;
-			const stroke = isBroad ? colors.canvas : colors.sageLight;
+			const fill = isBroad ? colors.ink : colors.sky;
+			const stroke = isBroad ? colors.canvas : colors.skyLight;
 
 			mapG
 				.append('rect')
@@ -3066,21 +3066,21 @@
 			.attr('cx', 6)
 			.attr('cy', 7)
 			.attr('r', 3.5)
-			.attr('fill', colors.roseDark)
+			.attr('fill', colors.coral)
 			.attr('fill-opacity', 0.75)
-			.attr('stroke', '#7A1530')
+			.attr('stroke', '#b8413a')
 			.attr('stroke-width', 0.3);
 		lgG
 			.append('text')
 			.attr('x', 16)
 			.attr('y', 11)
 			.style('font-family', type.sans)
-			.style('font-size', '11px')
-			.style('fill', colors.warmGray)
+			.style('font-size', '13px')
+			.style('fill', colors.slate)
 			.text('One death (578 total)');
 
 		// Broad St pump swatch
-		const bpx = 135,
+		const bpx = 160,
 			bpy = 7,
 			bsz = 8;
 		lgG
@@ -3098,12 +3098,12 @@
 			.attr('x', bpx + 10)
 			.attr('y', 11)
 			.style('font-family', type.sans)
-			.style('font-size', '11px')
-			.style('fill', colors.warmGray)
+			.style('font-size', '13px')
+			.style('fill', colors.slate)
 			.text('Broad Street pump');
 
 		// Other pump swatch
-		const opx = 278,
+		const opx = 300,
 			opy = 7,
 			osz = 6;
 		lgG
@@ -3112,8 +3112,8 @@
 			.attr('y', opy - osz / 2)
 			.attr('width', osz)
 			.attr('height', osz)
-			.attr('fill', colors.sageDark)
-			.attr('stroke', colors.sageLight)
+			.attr('fill', colors.sky)
+			.attr('stroke', colors.skyLight)
 			.attr('stroke-width', 1)
 			.attr('transform', `rotate(45,${opx},${opy})`);
 		lgG
@@ -3121,8 +3121,8 @@
 			.attr('x', opx + 10)
 			.attr('y', 11)
 			.style('font-family', type.sans)
-			.style('font-size', '11px')
-			.style('fill', colors.warmGray)
+			.style('font-size', '13px')
+			.style('fill', colors.slate)
 			.text('Other water pump (12)');
 
 		// ── Compass rose — top right corner ───────────────────────────────────────
@@ -3134,8 +3134,8 @@
 			.attr('y', cY - 12)
 			.attr('text-anchor', 'middle')
 			.style('font-family', type.sans)
-			.style('font-size', '10px')
-			.style('fill', colors.warmGray)
+			.style('font-size', '13px')
+			.style('fill', colors.slate)
 			.text('N');
 		mapG
 			.append('line')
@@ -3143,12 +3143,12 @@
 			.attr('y1', cY - 9)
 			.attr('x2', cX)
 			.attr('y2', cY + 9)
-			.attr('stroke', colors.warmGray)
+			.attr('stroke', colors.slate)
 			.attr('stroke-width', 1);
 		mapG
 			.append('polygon')
 			.attr('points', `${cX},${cY - 9} ${cX - 4},${cY} ${cX + 4},${cY}`)
-			.attr('fill', colors.warmGray);
+			.attr('fill', colors.slate);
 
 		// ── Accessibility table ───────────────────────────────────────────────────
 		addA11yTable(svg.node(), {

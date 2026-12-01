@@ -83,15 +83,15 @@
 		// --- Furniture (title + subtitle + source + byline) ---
 		addFurniture(svg, { width, height, title, subtitle, source });
 
-		// --- Legend at y=46 — sits between subtitle and databox ---
-		const LEG_W = 160;
+		// --- Legend at y=62 — sits between subtitle and databox ---
+		const LEG_W = 220;
 		const LEG_H = 10;
-		const LEG_Y = 46;
+		const LEG_Y = 62;
 
 		const defs = svg.append('defs');
 		const grad = defs.append('linearGradient').attr('id', 'vl-labour-grad');
-		grad.append('stop').attr('offset', '0%').attr('stop-color', colors.sagePale);
-		grad.append('stop').attr('offset', '100%').attr('stop-color', colors.sageDark);
+		grad.append('stop').attr('offset', '0%').attr('stop-color', colors.skyPale);
+		grad.append('stop').attr('offset', '100%').attr('stop-color', colors.sky);
 
 		const legG = svg.append('g').attr('transform', `translate(${L}, ${LEG_Y})`);
 
@@ -109,8 +109,8 @@
 			.attr('x', 0)
 			.attr('y', LEG_H + 12)
 			.style('font-family', type.sans)
-			.style('font-size', '11px')
-			.style('fill', colors.warmGray)
+			.style('font-size', '13px')
+			.style('fill', colors.slate)
 			.text('€12 (Bulgaria)');
 
 		legG
@@ -119,8 +119,8 @@
 			.attr('y', LEG_H + 12)
 			.attr('text-anchor', 'end')
 			.style('font-family', type.sans)
-			.style('font-size', '11px')
-			.style('fill', colors.warmGray)
+			.style('font-size', '13px')
+			.style('fill', colors.slate)
 			.text('€59 (Iceland)');
 
 		// No-data swatch
@@ -140,8 +140,8 @@
 			.attr('x', LEG_W + 38)
 			.attr('y', 9)
 			.style('font-family', type.sans)
-			.style('font-size', '11px')
-			.style('fill', colors.warmGray)
+			.style('font-size', '13px')
+			.style('fill', colors.slate)
 			.text('Data not available');
 
 		legG
@@ -149,8 +149,8 @@
 			.attr('x', LEG_W + 38)
 			.attr('y', LEG_H + 12)
 			.style('font-family', type.sans)
-			.style('font-size', '11px')
-			.style('fill', colors.sageDark)
+			.style('font-size', '13px')
+			.style('fill', colors.sky)
 			.style('font-weight', type.medium)
 			.text(`EU average: €${EU_AVG}/hr`);
 
@@ -171,7 +171,7 @@
 		const colorScale = d3
 			.scaleSequential()
 			.domain([12, 60])
-			.interpolator(d3.interpolateRgb(colors.sagePale, colors.sageDark));
+			.interpolator(d3.interpolateRgb(colors.skyPale, colors.sky));
 
 		const byIso = Object.fromEntries(labourData.map((d) => [d.iso, d]));
 
@@ -241,7 +241,7 @@
 				.attr('y', centroid[1] + 3)
 				.attr('text-anchor', 'middle')
 				.style('font-family', type.sans)
-				.style('font-size', '10px')
+				.style('font-size', '11px')
 				.style('font-weight', type.medium)
 				.style('fill', rec.val > 36 ? colors.canvas : colors.ink)
 				.style('pointer-events', 'none')

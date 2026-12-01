@@ -1,7 +1,7 @@
 <script>
 	import { onMount } from 'svelte';
 	import * as d3 from 'd3';
-	import { colors, categorical, type, spacing } from '$lib/chartUtils/theme.js';
+	import { colors, categoricalWide, type, spacing } from '$lib/chartUtils/theme.js';
 	import { createSvg, createDataBox, addFurniture, addA11yTable } from '$lib/chartUtils/utils.js';
 
 	// Each cell represents this many units
@@ -43,7 +43,7 @@
 		const colorScale = d3
 			.scaleOrdinal()
 			.domain(data.map((d) => d.name))
-			.range(categorical);
+			.range(categoricalWide);
 
 		// ── Legend at y:52 ────────────────────────────────────────────────────────
 		// Two rows if more than 5 items, single row otherwise
@@ -78,9 +78,9 @@
 				.append('text')
 				.attr('x', lx + 14)
 				.attr('y', ly + 9)
-				.style('fill', colors.warmGray)
+				.style('fill', colors.slate)
 				.style('font-family', type.sans)
-				.style('font-size', '11px')
+				.style('font-size', '13px')
 				.text(d.name);
 		});
 

@@ -370,13 +370,13 @@
 
 	// RSF colour categories — brand palette (deep rose → amber → sage)
 	const CATEGORIES = [
-		{ label: 'Good', range: '75–100', min: 75, color: '#3D5C3A' },
-		{ label: 'Satisfactory', range: '55–75', min: 55, color: '#A8C2A3' },
-		{ label: 'Problematic', range: '40–55', min: 40, color: '#C47A2B' },
-		{ label: 'Difficult', range: '25–40', min: 25, color: '#A8324A' },
-		{ label: 'Very serious', range: '0–25', min: 0, color: '#6B1A2E' }
+		{ label: 'Good', range: '75–100', min: 75, color: '#1f86cc' },
+		{ label: 'Satisfactory', range: '55–75', min: 55, color: '#a8d0ec' },
+		{ label: 'Problematic', range: '40–55', min: 40, color: '#e0a21a' },
+		{ label: 'Difficult', range: '25–40', min: 25, color: '#ea5f52' },
+		{ label: 'Very serious', range: '0–25', min: 0, color: '#9c2f28' }
 	];
-	const NO_DATA_COLOR = '#E5E3DC';
+	const NO_DATA_COLOR = '#e6eaed';
 
 	function getColor(score) {
 		if (score == null) return NO_DATA_COLOR;
@@ -463,7 +463,7 @@
 			.append('path')
 			.datum({ type: 'Sphere' })
 			.attr('d', pathGen)
-			.attr('fill', '#E4EBF0')
+			.attr('fill', '#eef3f6')
 			.attr('stroke', colors.gridLine)
 			.attr('stroke-width', 0.5);
 
@@ -587,10 +587,10 @@
 			lg.append('text')
 				.attr('x', SW + 4)
 				.attr('y', SH - 1)
-				.style('font-size', '10px')
-				.style('fill', colors.warmGray)
+				.style('font-size', '13px')
+				.style('fill', colors.slate)
 				.text(fullLabel);
-			lx += SW + 4 + fullLabel.length * 5.4 + 10;
+			lx += SW + 4 + fullLabel.length * 6.7 + 16;
 		});
 
 		// No data swatch
@@ -601,14 +601,14 @@
 			.attr('height', SH)
 			.attr('rx', 2)
 			.attr('fill', NO_DATA_COLOR)
-			.attr('stroke', colors.warmGray)
+			.attr('stroke', colors.slate)
 			.attr('stroke-width', 0.5);
 		ndG
 			.append('text')
 			.attr('x', SW + 4)
 			.attr('y', SH - 1)
-			.style('font-size', '10px')
-			.style('fill', colors.warmGray)
+			.style('font-size', '13px')
+			.style('fill', colors.slate)
 			.text('No data');
 	}
 </script>

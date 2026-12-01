@@ -1,14 +1,10 @@
 <script>
-	import Waves from '$lib/components/organisms/Waves.svelte';
-	import Snow from '$lib/components/organisms/Snow.svelte';
-	import Header from '$lib/components/organisms/Header.svelte';
 	import Footer from '$lib/components/organisms/Footer.svelte';
-
 	import { description, image, keywords, title, siteBaseUrl } from '$lib/data/meta';
 </script>
 
 <svelte:head>
-	<link rel="“canonical”" href={siteBaseUrl} />
+	<link rel="canonical" href={siteBaseUrl} />
 	<meta name="keywords" content={keywords.join(', ')} />
 
 	<meta name="description" content={description} />
@@ -25,13 +21,16 @@
 	<meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
 
-<Waves />
-<Snow />
-
-<Header />
-
-<main>
+<div class="paper">
 	<slot />
-</main>
+	<Footer />
+</div>
 
-<Footer />
+<style>
+	.paper {
+		position: relative;
+		isolation: isolate;
+		overflow: clip;
+		background: var(--color--page-background) url(/images/home/paper.webp) 0 0/683px;
+	}
+</style>

@@ -2,7 +2,7 @@
 	import { onMount } from 'svelte';
 	import * as d3 from 'd3';
 	import { colors, type, spacing } from '$lib/chartUtils/theme.js';
-	import { addFurniture, addDataBox } from '$lib/chartUtils/utils.js';
+	import { createSvg, addFurniture, addDataBox } from '$lib/chartUtils/utils.js';
 
 	// ---------------------------------------------------------------------------
 	// Props
@@ -5291,13 +5291,13 @@
 	// Brand colours
 	// ---------------------------------------------------------------------------
 	const C = {
-		sage: '#3D5C3A',
-		sagePale: 'rgba(61,92,58,0.16)',
-		warmGray: '#8A8780',
-		warmPale: 'rgba(138,135,128,0.09)',
-		amber: '#C47A2B',
-		ink: '#1C2B1A',
-		gridLine: '#E5E3DC'
+		sky: '#1f86cc',
+		skyPale: 'rgba(31,134,204,0.14)',
+		slate: '#5d686f',
+		slatePale: 'rgba(93,104,111,0.08)',
+		butter: '#e0a21a',
+		ink: '#1d2429',
+		gridLine: '#e6eaed'
 	};
 
 	let container;
@@ -5357,21 +5357,11 @@
 		const ty = ySc(threshold); // y-pixel of threshold
 
 		// --- SVG ---
-		const svg = d3
-			.select(container)
-			.append('svg')
-			.attr('width', width)
-			.attr('height', svgH)
-			.attr('viewBox', `0 0 ${width} ${svgH}`)
-			.attr('role', 'img')
-			.attr(
-				'aria-label',
-				`${title} — line chart showing daily story counts with 7-day rolling average`
-			)
-			.style('background', colors.canvas)
-			.style('font-family', type.sans)
-			.style('max-width', '100%')
-			.style('height', 'auto');
+		const svg = createSvg(container, {
+			width,
+			height: svgH,
+			ariaLabel: `${title} — line chart showing daily story counts with 7-day rolling average`
+		});
 
 		// --- Furniture ---
 		addFurniture(svg, { width, height: svgH, title, subtitle, source });
@@ -5423,14 +5413,14 @@
 			.append('path')
 			.datum(pts)
 			.attr('d', areaBelowFn)
-			.attr('fill', C.warmPale)
+			.attr('fill', C.slatePale)
 			.attr('pointer-events', 'none');
 
 		plotG
 			.append('path')
 			.datum(pts)
 			.attr('d', areaAboveFn)
-			.attr('fill', C.sagePale)
+			.attr('fill', C.skyPale)
 			.attr('pointer-events', 'none');
 
 		// --- Grid lines & y-axis ---
@@ -5450,8 +5440,8 @@
 				.attr('y', ySc(t))
 				.attr('text-anchor', 'end')
 				.attr('dominant-baseline', 'middle')
-				.style('font-size', '11px')
-				.style('fill', colors.warmGray)
+				.style('font-size', '13px')
+				.style('fill', colors.slate)
 				.text(t);
 		});
 
@@ -5462,8 +5452,8 @@
 				.attr('x', xSc(t))
 				.attr('y', cH + 16)
 				.attr('text-anchor', 'middle')
-				.style('font-size', '11px')
-				.style('fill', colors.warmGray)
+				.style('font-size', '13px')
+				.style('fill', colors.slate)
 				.text(t.getFullYear());
 
 			g.append('line')
@@ -5481,7 +5471,7 @@
 			.attr('x2', cW)
 			.attr('y1', ty)
 			.attr('y2', ty)
-			.attr('stroke', C.amber)
+			.attr('stroke', C.butter)
 			.attr('stroke-width', 1.2)
 			.attr('stroke-dasharray', '5,4')
 			.attr('pointer-events', 'none');
@@ -5489,8 +5479,8 @@
 		g.append('text')
 			.attr('x', 4)
 			.attr('y', ty - 4)
-			.style('font-size', '11px')
-			.style('fill', C.amber)
+			.style('font-size', '13px')
+			.style('fill', C.ink)
 			.text(thresholdLabel);
 
 		// --- Annotations (event lines) ---
@@ -5506,7 +5496,7 @@
 				.attr('x2', ax)
 				.attr('y1', ay)
 				.attr('y2', cH)
-				.attr('stroke', ann.major ? C.amber : C.warmGray)
+				.attr('stroke', ann.major ? C.butter : C.slate)
 				.attr('stroke-width', ann.major ? 1.2 : 0.75)
 				.attr('stroke-dasharray', '3,3')
 				.attr('pointer-events', 'none');
@@ -5516,7 +5506,7 @@
 				.attr('cx', ax)
 				.attr('cy', ay)
 				.attr('r', ann.major ? 4 : 2.5)
-				.attr('fill', ann.major ? C.amber : C.warmGray)
+				.attr('fill', ann.major ? C.butter : C.slate)
 				.attr('pointer-events', 'none');
 
 			// Short label above chart top (rotated for readability)
@@ -5529,9 +5519,9 @@
 						.attr('x', lx)
 						.attr('y', Math.max(ay - 18 - li * 13, PAD.t - li * 12))
 						.attr('text-anchor', anchor)
-						.style('font-size', '10px')
+						.style('font-size', '13px')
 						.style('font-weight', 500)
-						.style('fill', C.amber)
+						.style('fill', C.ink)
 						.text(ln);
 				});
 			}
@@ -5549,17 +5539,17 @@
 			.datum(pts)
 			.attr('d', lineFn)
 			.attr('fill', 'none')
-			.attr('stroke', C.sage)
+			.attr('stroke', C.sky)
 			.attr('stroke-width', 1.75)
 			.attr('pointer-events', 'none');
 
 		// --- Legend ---
 		const legY = MAP_TOP + cH + PAD.b - 4;
 		const legItems = [
-			{ label: '7-day avg', color: C.sage, type: 'line' },
-			{ label: `Above ${threshold} stories/day`, color: C.sagePale, type: 'rect' },
-			{ label: `Below ${threshold} stories/day`, color: C.warmPale, type: 'rect' },
-			{ label: `${thresholdLabel} threshold`, color: C.amber, type: 'dash' }
+			{ label: '7-day avg', color: C.sky, type: 'line' },
+			{ label: `Above ${threshold} stories/day`, color: C.skyPale, type: 'rect' },
+			{ label: `Below ${threshold} stories/day`, color: C.slatePale, type: 'rect' },
+			{ label: `${thresholdLabel} threshold`, color: C.butter, type: 'dash' }
 		];
 		let lx = ML;
 		legItems.forEach((item) => {
@@ -5589,15 +5579,15 @@
 					.attr('height', 10)
 					.attr('rx', 2)
 					.attr('fill', item.color)
-					.attr('stroke', colors.warmGray)
+					.attr('stroke', colors.slate)
 					.attr('stroke-width', 0.5);
 			}
 			const txt = lg
 				.append('text')
 				.attr('x', 20)
 				.attr('y', 8)
-				.style('font-size', '11px')
-				.style('fill', colors.warmGray)
+				.style('font-size', '13px')
+				.style('fill', colors.slate)
 				.text(item.label);
 			const tw = txt.node().getComputedTextLength
 				? txt.node().getComputedTextLength()
@@ -5615,7 +5605,7 @@
 			.append('line')
 			.attr('y1', 0)
 			.attr('y2', cH)
-			.attr('stroke', colors.warmGray)
+			.attr('stroke', colors.slate)
 			.attr('stroke-width', 0.75)
 			.attr('stroke-dasharray', '4,3')
 			.style('opacity', 0)
@@ -5624,7 +5614,7 @@
 		const cursorDot = g
 			.append('circle')
 			.attr('r', 5)
-			.attr('fill', C.sage)
+			.attr('fill', C.sky)
 			.attr('stroke', colors.canvas)
 			.attr('stroke-width', 1.5)
 			.style('opacity', 0)
@@ -5644,7 +5634,7 @@
 				.attr('cx', x)
 				.attr('cy', y)
 				.style('opacity', 1)
-				.attr('fill', pt.smooth > threshold ? C.sage : C.warmGray);
+				.attr('fill', pt.smooth > threshold ? C.sage : C.slate);
 
 			const dateStr = d3.timeFormat('%Y-%m-%d')(pt.date);
 			const ann = findAnn(pt);
@@ -5656,7 +5646,7 @@
 				value: pt.smooth,
 				name: fmtDate(pt.date)
 			});
-			box.setColor(pt.smooth > threshold ? C.sage : C.warmGray);
+			box.setColor(pt.smooth > threshold ? C.sage : C.slate);
 		}
 
 		function clearHover() {

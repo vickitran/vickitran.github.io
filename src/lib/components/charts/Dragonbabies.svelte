@@ -135,11 +135,11 @@
 			.attr('aria-label', 'Chart legend');
 
 		const legendItems = [
-			{ fill: colors.roseDark, stroke: null, label: 'Year of the dragon' },
-			{ fill: colors.sageDark, stroke: null, label: 'Non-dragon year' },
+			{ fill: colors.coral, stroke: null, label: 'Year of the dragon' },
+			{ fill: colors.sky, stroke: null, label: 'Non-dragon year' },
 			{
 				fill: 'none',
-				stroke: colors.roseDark,
+				stroke: colors.coral,
 				label: 'Expected rate (no dragon effect)',
 				diamond: true
 			}
@@ -176,8 +176,8 @@
 				.attr('x', 14)
 				.attr('y', 9)
 				.style('font-family', type.sans)
-				.style('font-size', '11px')
-				.style('fill', colors.warmGray)
+				.style('font-size', '13px')
+				.style('fill', colors.slate)
 				.text(item.label);
 
 			lx += itemG.node().getBBox().width + 20;
@@ -212,8 +212,8 @@
 			.attr('stroke-width', spacing.gridWidth);
 
 		// --- Bars ---
-		// Non-dragon: roseLight (#F4A8B8) — light pink, fills only, correct token
-		// Dragon:     roseDark (#A8324A)  — deep rose, AAA contrast, accent colour
+		// Non-dragon: roseLight (#f6b6af) — light pink, fills only, correct token
+		// Dragon:     roseDark (#ea5f52)  — deep rose, AAA contrast, accent colour
 		const bars = g
 			.selectAll('.vl-bar')
 			.data(data)
@@ -224,7 +224,7 @@
 			.attr('width', x.bandwidth())
 			.attr('height', (d) => chartH - y(d.rate))
 			.attr('rx', spacing.cornerRadius)
-			.attr('fill', (d) => (d.dragon ? colors.roseDark : colors.sageDark))
+			.attr('fill', (d) => (d.dragon ? colors.coral : colors.sky))
 			.attr('opacity', 0.88)
 			.style('cursor', 'pointer');
 
@@ -256,7 +256,7 @@
 				(d) => `translate(${x(d.year) + x.bandwidth() / 2}, ${y(d.counterfactual)})`
 			)
 			.attr('fill', colors.canvas)
-			.attr('stroke', colors.roseDark)
+			.attr('stroke', colors.coral)
 			.attr('stroke-width', 1.5)
 			.attr('pointer-events', 'none');
 
@@ -269,8 +269,8 @@
 			.attr('y', (d) => y(d.counterfactual) - 7)
 			.attr('text-anchor', 'middle')
 			.style('font-family', type.sans)
-			.style('font-size', '10px')
-			.style('fill', colors.warmGray)
+			.style('font-size', '13px')
+			.style('fill', colors.slate)
 			.attr('pointer-events', 'none');
 
 		// --- X axis (every 5 years) ---
@@ -288,7 +288,7 @@
 			.selectAll('text')
 			.style('font-family', type.sans)
 			.style('font-size', `${type.axisLabel}px`)
-			.style('fill', colors.warmGray);
+			.style('fill', colors.slate);
 
 		// --- Y axis ---
 		g.append('g')
@@ -304,7 +304,7 @@
 			.selectAll('text')
 			.style('font-family', type.sans)
 			.style('font-size', `${type.axisLabel}px`)
-			.style('fill', colors.warmGray);
+			.style('fill', colors.slate);
 
 		// --- Wire DataBox interactions ---
 		let activeBar = null;
@@ -346,7 +346,7 @@
 						counterfactual:
 							d.counterfactual != null ? `${d.counterfactual.toFixed(2)} per 1,000` : '—'
 					},
-					d.dragon ? colors.roseDark : colors.warmGray
+					d.dragon ? colors.coral : colors.slate
 				);
 			});
 

@@ -32,13 +32,11 @@ export const importPosts = (render = false) => {
 
 export const filterPosts = (posts: BlogPost[]) => {
   return posts.filter((post) => !post.hidden)
-    .sort((a, b) =>
-      new Date(a.date).getTime() > new Date(b.date).getTime()
-        ? -1
-        : new Date(a.date).getTime() < new Date(b.date).getTime()
-          ? 1
-          : 0
-    )
+    .sort((a, b) => {
+      const aTime = new Date(a.updated || a.date).getTime();
+      const bTime = new Date(b.updated || b.date).getTime();
+      return aTime > bTime ? -1 : aTime < bTime ? 1 : 0;
+    })
     .map((post) => {
       const readingTimeResult = post.html ? readingTime(striptags(post.html) || '') : undefined;
       const relatedPosts = getRelatedPosts(posts, post);

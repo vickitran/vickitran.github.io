@@ -5,65 +5,79 @@
 import * as d3 from 'd3';
 import { colors, type, spacing, furniture } from './theme.js';
 
+// The narrowest a graphic is drawn before its box scrolls sideways instead.
+const MIN_WIDTH = 720;
+
 // ---------------------------------------------------------------------------
-// createSvg — standard SVG container with viewBox, a11y, and canvas styling
+// reveal: hold a chart's motion until it is scrolled into view
+// ---------------------------------------------------------------------------
+function reveal(node) {
+	node.classList.add('vl-wait');
+	const observer = new IntersectionObserver(
+		([entry]) => {
+			if (!entry.isIntersecting || !node.parentNode) return;
+			node.classList.remove('vl-wait');
+			node.parentNode.dataset.vlSeen = 'true';
+			observer.disconnect();
+		},
+		{ threshold: 0.15 }
+	);
+	observer.observe(node);
+}
+
+// ---------------------------------------------------------------------------
+// createSvg: standard SVG container with viewBox, a11y, and canvas styling
 // ---------------------------------------------------------------------------
 export function createSvg(container, { width, height, ariaLabel }) {
-	return d3
-		.select(container)
+	container.classList.add('vl-chart');
+	const scroll = d3.select(container).append('div').attr('class', 'vl-scroll');
+	// A redraw after an interaction should not replay the motion.
+	if (container.dataset.vlSeen) scroll.classed('vl-still', true);
+	else reveal(scroll.node());
+
+	return scroll
 		.append('svg')
-		.attr('width', width)
-		.attr('height', height)
 		.attr('viewBox', `0 0 ${width} ${height}`)
 		.attr('role', 'img')
 		.attr('aria-label', ariaLabel)
 		.style('background', colors.canvas)
 		.style('font-family', type.sans)
-		.style('max-width', '100%')
+		.style('width', '100%')
+		.style('min-width', `${Math.min(MIN_WIDTH, width)}px`)
+		.style('max-width', `${Math.max(width, 1080)}px`)
 		.style('height', 'auto');
 }
 
 // ---------------------------------------------------------------------------
-// addFurniture — title, subtitle, source · byline footer
+// addFurniture: title, subtitle and source as HTML around the graphic
+// "Day 4: Slope - A title" becomes a small "Day 4, Slope" line above "A title".
+// The space the old SVG titles took is cropped off with the viewBox.
 // ---------------------------------------------------------------------------
+const HEAD_CROP = 48;
+const FOOT_CROP = 26;
+
 export function addFurniture(
 	svg,
 	{ width = 800, height = 500, title = '', subtitle = '', source = '' } = {}
 ) {
-	const g = svg.append('g').attr('class', 'vl-furniture');
+	const scroll = svg.node().parentNode;
+	const container = scroll.parentNode;
 
-	if (title)
-		g.append('text')
-			.attr('x', spacing.marginDefault.left)
-			.attr('y', 20)
-			.style('font-family', furniture.title.font)
-			.style('font-size', `${furniture.title.size}px`)
-			.style('font-weight', furniture.title.weight)
-			.style('fill', furniture.title.color)
-			.text(title);
+	const head = d3.select(container).insert('div', () => scroll).attr('class', 'vl-head');
+	const day = title.match(/^(Day \d+)(?::\s*|\s+-\s+)(.+?)(?:\s+[-\u2013\u2014]|:)\s+(.+)$/);
+	if (day) head.append('p').attr('class', 'vl-kind').text(`${day[1]}, ${day[2]}`);
+	if (title) head.append('p').attr('class', 'vl-title').text(day ? day[3] : title);
+	if (subtitle) head.append('p').attr('class', 'vl-deck').text(subtitle);
 
-	if (subtitle)
-		g.append('text')
-			.attr('x', spacing.marginDefault.left)
-			.attr('y', title ? 40 : 20)
-			.style('font-family', furniture.subtitle.font)
-			.style('font-size', `${furniture.subtitle.size}px`)
-			.style('fill', furniture.subtitle.color)
-			.text(subtitle);
+	const foot = source ? `${furniture.footnote.prefix}${source.replace(/\.$/, '')}. Chart: ` : 'Chart: ';
+	d3.select(container)
+		.append('p')
+		.attr('class', 'vl-foot')
+		.text(foot + furniture.byline.text);
 
-	const footerParts = [];
-	if (source) footerParts.push(`${furniture.footnote.prefix}${source}`);
-	footerParts.push(furniture.byline.text);
+	svg.attr('viewBox', `0 ${HEAD_CROP} ${width} ${height - HEAD_CROP - FOOT_CROP}`);
 
-	g.append('text')
-		.attr('x', spacing.marginDefault.left)
-		.attr('y', height - 8)
-		.style('font-family', furniture.footnote.font)
-		.style('font-size', `${furniture.footnote.size}px`)
-		.style('fill', furniture.footnote.color)
-		.text(footerParts.join('  ·  '));
-
-	return g;
+	return head;
 }
 
 // ---------------------------------------------------------------------------
@@ -162,7 +176,7 @@ export function createDataBox(
 		.append('rect')
 		.attr('height', BOX_H)
 		.attr('rx', 4)
-		.attr('fill', '#EDE8DC')
+		.attr('fill', '#f3f6f8')
 		.style('opacity', 0);
 
 	const accentBar = g
@@ -179,7 +193,7 @@ export function createDataBox(
 		.attr('y', BOX_H / 2 + 4)
 		.style('font-family', type.sans)
 		.style('font-size', '13px')
-		.style('fill', colors.warmGray)
+		.style('fill', colors.slate)
 		.style('font-style', 'italic')
 		.text(prompt);
 
@@ -193,14 +207,14 @@ export function createDataBox(
 				.attr('y', PAD_Y)
 				.attr('width', 1)
 				.attr('height', BOX_H - PAD_Y * 2)
-				.attr('fill', '#C8C3B8');
+				.attr('fill', '#c3ccd2');
 		}
 		const keyEl = fg
 			.append('text')
 			.attr('y', PAD_Y + KEY_SIZE)
 			.style('font-family', type.sans)
 			.style('font-size', `${KEY_SIZE}px`)
-			.style('fill', colors.warmGray)
+			.style('fill', colors.slate)
 			.style('letter-spacing', '0.06em')
 			.text(f.label);
 		const valEl = fg
@@ -253,7 +267,7 @@ export function createDataBox(
 		.attr('height', BTN_H)
 		.attr('rx', 3)
 		.attr('fill', 'none')
-		.attr('stroke', colors.warmGray)
+		.attr('stroke', colors.slate)
 		.attr('stroke-width', 1)
 		.attr('stroke-dasharray', '3,2');
 
@@ -263,8 +277,8 @@ export function createDataBox(
 		.attr('y', 12)
 		.attr('text-anchor', 'middle')
 		.style('font-family', type.sans)
-		.style('font-size', '12px')
-		.style('fill', colors.warmGray)
+		.style('font-size', '14px')
+		.style('fill', colors.slate)
 		.text('clear ✕');
 
 	return {
@@ -360,7 +374,7 @@ export function addDataBox(
 		.attr('x', 0)
 		.attr('y', 0)
 		.attr('height', BOX_H)
-		.attr('fill', '#EDE8DC')
+		.attr('fill', '#f3f6f8')
 		.style('opacity', 0);
 
 	const accentBar = g
@@ -379,7 +393,7 @@ export function addDataBox(
 		.attr('y', BOX_H / 2 + 4)
 		.style('font-family', type.sans)
 		.style('font-size', '13px')
-		.style('fill', colors.warmGray)
+		.style('fill', colors.slate)
 		.style('font-style', 'italic')
 		.text('Tap a data point to explore');
 
@@ -393,14 +407,14 @@ export function addDataBox(
 				.attr('y', PAD_Y)
 				.attr('width', SEP_W)
 				.attr('height', BOX_H - PAD_Y * 2)
-				.attr('fill', '#C8C3B8');
+				.attr('fill', '#c3ccd2');
 		}
 		const keyEl = fg
 			.append('text')
 			.attr('y', PAD_Y + KEY_SIZE)
 			.style('font-family', type.sans)
 			.style('font-size', `${KEY_SIZE}px`)
-			.style('fill', colors.warmGray)
+			.style('fill', colors.slate)
 			.style('letter-spacing', '0.06em')
 			.text(field === 'pct' ? 'share' : field);
 		const valEl = fg
@@ -450,7 +464,7 @@ export function addDataBox(
 		.attr('height', BTN_H)
 		.attr('rx', 3)
 		.attr('fill', 'none')
-		.attr('stroke', colors.warmGray)
+		.attr('stroke', colors.slate)
 		.attr('stroke-width', 1)
 		.attr('stroke-dasharray', '3,2');
 
@@ -460,8 +474,8 @@ export function addDataBox(
 		.attr('y', 12)
 		.attr('text-anchor', 'middle')
 		.style('font-family', type.sans)
-		.style('font-size', '12px')
-		.style('fill', colors.warmGray)
+		.style('font-size', '14px')
+		.style('fill', colors.slate)
 		.text('clear ✕');
 
 	const box = {

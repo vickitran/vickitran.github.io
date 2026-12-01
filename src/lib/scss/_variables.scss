@@ -1,10 +1,9 @@
 :root {
-	// ── Victoria Labmayr brand fonts ──────────────────────────────────────
-	// Display/titles: Georgia (serif, editorial weight 400)
-	// Body/UI:        DM Sans (clean, warm, humanist)
-	// Mono:           JetBrains Mono
-	--font--default: 'DM Sans', system-ui, sans-serif;
-	--font--title:   Georgia, 'Times New Roman', serif;
+	// Jost: the site. Libre Franklin: the museum label. Newsreader: charts.
+	--font--default: 'Jost', Futura, 'Century Gothic', sans-serif;
+	--font--title:   'Jost', Futura, 'Century Gothic', sans-serif;
+	--font--label:   'Libre Franklin', 'Helvetica Neue', Arial, sans-serif;
+	--font--chart:   'Newsreader', Georgia, serif;
 	--font--mono:    'JetBrains Mono', 'Fira Code', monospace;
 
 	// Easing curves

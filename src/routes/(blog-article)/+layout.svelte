@@ -45,20 +45,16 @@
 </svelte:head>
 
 <div class="article-layout">
-	<Header showBackground />
+	<Header />
 
 	<main>
 		<article id="article-content">
 			<div class="header">
 				{#if post}
 					<h1>{post.title}</h1>
-					<div class="note">Published on {dateformat(post.date, 'UTC:dd mmmm yyyy')}</div>
-					{#if post.updated}
-						<div class="note">Updated on {dateformat(post.updated, 'UTC:dd mmmm yyyy')}</div>
-					{/if}
-					{#if post.readingTime}
-						<div class="note">{post.readingTime}</div>
-					{/if}
+					<p class="note">
+						{dateformat(post.date, 'UTC:d mmmm yyyy')}{#if post.updated && dateformat(post.updated, 'UTC:d mmmm yyyy') !== dateformat(post.date, 'UTC:d mmmm yyyy')}, updated {dateformat(post.updated, 'UTC:d mmmm yyyy')}{/if}{#if post.readingTime}, {post.readingTime.replace(' read', '')}{/if}
+					</p>
 					{#if post.tags?.length}
 						<div class="tags">
 							{#each post.tags as tag}
@@ -79,7 +75,7 @@
 		</article>
 
 		{#if post && post.relatedPosts && post.relatedPosts.length > 0}
-			<div class="container">
+			<div class="more">
 				<RelatedPosts posts={post.relatedPosts} />
 			</div>
 		{/if}
@@ -89,102 +85,77 @@
 </div>
 
 <style lang="scss">
-	@import '$lib/scss/_mixins.scss';
-
 	.article-layout {
 		--body-background-color: var(--color--post-page-background);
 		background-color: var(--color--post-page-background);
 	}
 
+	#article-content,
+	.more {
+		box-sizing: border-box;
+		max-width: 1080px;
+		margin: 0 auto;
+		padding: 0 max(20px, 4vw);
+	}
+
 	#article-content {
-		--main-column-width: 65ch;
-		position: relative;
-		padding-top: 40px;
 		padding-bottom: 80px;
-		padding-right: 15px;
-		padding-left: 15px;
+	}
 
-		@include for-iphone-se {
-			padding-left: 0;
-			padding-right: 0;
+	.more {
+		padding-bottom: 60px;
+	}
+
+	.header {
+		padding: 64px 0 40px;
+
+		h1 {
+			margin: 0;
+			padding: 2px 0 8px;
+			font-size: clamp(38px, 5vw, 68px);
+			line-height: 1.03;
+			letter-spacing: -0.03em;
+			text-wrap: balance;
+			overflow-wrap: break-word;
 		}
 
-		@include for-tablet-portrait-up {
-			padding-right: 20px;
-			padding-left: 20px;
+		.note {
+			margin: 12px 0 0;
+			font-size: 18px;
+			color: var(--color--text-shade);
+		}
+	}
+
+	.cover-image {
+		margin-bottom: 40px;
+	}
+
+	.content {
+		font-size: 20px;
+		line-height: 1.62;
+
+		// Text keeps a comfortable measure; charts and code use the full width.
+		> :global(p),
+		> :global(ul),
+		> :global(ol),
+		> :global(blockquote),
+		> :global(h2),
+		> :global(h3),
+		> :global(h4) {
+			max-width: 34em;
 		}
 
-		@include for-tablet-landscape-up {
-			padding-right: 30px;
-			padding-left: 30px;
+		> :global(h2),
+		> :global(h3),
+		> :global(h4) {
+			max-width: 26em;
 		}
+	}
 
+	.tags {
 		display: flex;
-		flex-direction: column;
-		gap: 30px;
-
-		.header {
-			display: flex;
-			flex-direction: column;
-			align-items: center;
-			justify-content: center;
-			text-align: center;
-			gap: 10px;
-			width: min(var(--main-column-width), 100%);
-			margin: 0 auto;
-
-			.note {
-				font-size: 90%;
-				color: rgba(var(--color--text-rgb), 0.8);
-			}
-		}
-
-		.cover-image {
-			width: min(var(--main-column-width), 100%);
-			margin: 0 auto;
-			max-height: 400px;
-			box-shadow: var(--image-shadow);
-			border-radius: 6px;
-
-			img {
-				width: 100%;
-				height: 100%;
-				max-height: 400px;
-				object-fit: cover;
-			}
-		}
-
-		:global(.cover-image img) {
-			max-height: 400px;
-			object-fit: cover;
-		}
-
-		.content {
-			display: grid;
-			grid-template-columns:
-				1fr
-				min(var(--main-column-width), 100%)
-				1fr;
-
-			:global(> *) {
-				grid-column: 2;
-			}
-
-			:global(> .full-bleed) {
-				grid-column: 1 / 4;
-				width: 100%;
-				max-width: 1600px;
-				margin-left: auto;
-				margin-right: auto;
-			}
-		}
-
-		.tags {
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			gap: 5px;
-			flex-wrap: wrap;
-		}
+		gap: 5px;
+		flex-wrap: wrap;
+		padding-top: 14px;
 	}
 </style>

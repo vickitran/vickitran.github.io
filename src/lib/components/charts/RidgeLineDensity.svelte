@@ -235,7 +235,7 @@
 			.attr('transform', `translate(${ML}, 56)`)
 			.attr('role', 'list')
 			.attr('aria-label', 'Colour legend');
-		const legendSpacing = Math.min(130, (cW - 20) / groups.length);
+		const legendSpacing = Math.min(170, (cW - 20) / groups.length);
 		groups.forEach((grp, i) => {
 			const lx = i * legendSpacing;
 			const itemG = legendG.append('g').attr('role', 'listitem');
@@ -254,9 +254,9 @@
 				.append('text')
 				.attr('x', lx + 20)
 				.attr('y', 9)
-				.style('fill', colors.warmGray)
+				.style('fill', colors.slate)
 				.style('font-family', type.sans)
-				.style('font-size', '11px')
+				.style('font-size', '13px')
 				.text(grp);
 		});
 
@@ -313,7 +313,7 @@
 				.attr('x', ML)
 				.attr('y', slotTop + LABEL_H - 5)
 				.style('font-family', type.sans)
-				.style('font-size', '11px')
+				.style('font-size', '13px')
 				.style('fill', color)
 				.style('font-weight', 500)
 				.attr('pointer-events', 'none')
@@ -418,7 +418,7 @@
 				.attr('y', meanCurveY - 6)
 				.attr('text-anchor', nearRight ? 'end' : 'start')
 				.style('font-family', type.sans)
-				.style('font-size', '10px')
+				.style('font-size', '13px')
 				.style('fill', color)
 				.style('font-weight', 500)
 				.attr('pointer-events', 'none')
@@ -495,7 +495,7 @@
 			.selectAll('text')
 			.style('font-family', type.sans)
 			.style('font-size', `${type.axisLabel}px`)
-			.style('fill', colors.warmGray);
+			.style('fill', colors.slate);
 
 		// x axis label
 		svg
@@ -505,7 +505,7 @@
 			.attr('text-anchor', 'middle')
 			.style('font-family', type.sans)
 			.style('font-size', `${type.axisLabel}px`)
-			.style('fill', colors.warmGray)
+			.style('fill', colors.slate)
 			.text('Value');
 
 		// Accessibility table

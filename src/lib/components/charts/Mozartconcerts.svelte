@@ -110,7 +110,7 @@
 			.selectAll('text')
 			.style('font-family', type.sans)
 			.style('font-size', `${type.axisLabel}px`)
-			.style('fill', colors.warmGray);
+			.style('fill', colors.slate);
 
 		// ── X axis ────────────────────────────────────────────────────────────────
 		g.append('g')
@@ -120,7 +120,7 @@
 			.selectAll('text')
 			.style('font-family', type.sans)
 			.style('font-size', `${type.axisLabel}px`)
-			.style('fill', colors.warmGray);
+			.style('fill', colors.slate);
 
 		// ── Bars ──────────────────────────────────────────────────────────────────
 		const bars = g
@@ -133,7 +133,7 @@
 			.attr('width', x.bandwidth())
 			.attr('height', (d) => chartH - y(d.performances))
 			.attr('rx', spacing.cornerRadius)
-			.attr('fill', (d) => (d.performances === minVal ? colors.roseDark : colors.sageDark))
+			.attr('fill', (d) => (d.performances === minVal ? colors.coral : colors.sky))
 			.attr('opacity', 0.88)
 			.style('cursor', 'pointer');
 
@@ -146,9 +146,9 @@
 			.attr('y', (d) => y(d.performances) - 7)
 			.attr('text-anchor', 'middle')
 			.style('font-family', type.sans)
-			.style('font-size', '12px')
+			.style('font-size', '14px')
 			.style('font-weight', '500')
-			.style('fill', (d) => (d.performances === minVal ? colors.roseDark : colors.sageDark))
+			.style('fill', (d) => (d.performances === minVal ? colors.coral : colors.sky))
 			.text((d) => d.performances.toLocaleString());
 
 		// ── "Lowest" annotation on min bar ───────────────────────────────────────
@@ -160,13 +160,13 @@
 			.attr('y', annotY)
 			.attr('text-anchor', 'middle')
 			.style('font-family', type.sans)
-			.style('font-size', '11px')
-			.style('fill', colors.roseDark)
+			.style('font-size', '13px')
+			.style('fill', colors.coral)
 			.text('lowest');
 
 		// ── DataBox wiring — createDataBox requires manual event listeners ────────
 		bars.on('click mouseover touchstart', function (event, d) {
-			const col = d.performances === minVal ? colors.roseDark : colors.sageDark;
+			const col = d.performances === minVal ? colors.coral : colors.sky;
 			// Dim all bars, highlight selected
 			bars.attr('opacity', 0.3);
 			d3.select(this).attr('opacity', 0.88);

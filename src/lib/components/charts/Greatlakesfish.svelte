@@ -2021,22 +2021,27 @@
 			svg
 				.append('text')
 				.attr('x', mid)
-				.attr('y', GRID_TOP + 11)
+				.attr('y', GRID_TOP)
 				.attr('text-anchor', 'middle')
 				.style('font-family', type.sans)
-				.style('font-size', '9px')
+				.style('font-size', '13px')
 				.style('font-weight', 500)
 				.style('fill', colors.ink)
 				.text(SPECIES_LABELS[sp]);
-			svg
-				.append('text')
-				.attr('x', mid)
-				.attr('y', GRID_TOP + 23)
-				.attr('text-anchor', 'middle')
-				.style('font-family', type.sans)
-				.style('font-size', '7.5px')
-				.style('fill', colors.warmGray)
-				.text(SPECIES_NOTES[sp]);
+			// the note takes two lines so it fits its column
+			const words = SPECIES_NOTES[sp].split(' ');
+			const half = Math.ceil(words.length / 2);
+			[words.slice(0, half), words.slice(half)].forEach((line, li) => {
+				svg
+					.append('text')
+					.attr('x', mid)
+					.attr('y', GRID_TOP + 13 + li * 12)
+					.attr('text-anchor', 'middle')
+					.style('font-family', type.sans)
+					.style('font-size', '11.5px')
+					.style('fill', colors.slate)
+					.text(line.join(' '));
+			});
 		});
 
 		// ── Row separators ─────────────────────────────────────────────────────
@@ -2063,7 +2068,7 @@
 				.attr('text-anchor', 'end')
 				.attr('dominant-baseline', 'middle')
 				.style('font-family', type.sans)
-				.style('font-size', '9px')
+				.style('font-size', '13px')
 				.style('font-weight', 500)
 				.style('fill', colors.ink)
 				.text(lake);
@@ -2105,7 +2110,7 @@
 						.append('path')
 						.attr('d', lineFn(yGlobal)(RAW[otherLake][sp]))
 						.attr('fill', 'none')
-						.attr('stroke', colors.warmGray)
+						.attr('stroke', colors.slate)
 						.attr('stroke-width', 0.75)
 						.attr('opacity', 0.35);
 				});
@@ -2118,7 +2123,7 @@
 						.attr('x2', CW - PAD.r)
 						.attr('y1', ySc(t))
 						.attr('y2', ySc(t))
-						.attr('stroke', colors.warmGray)
+						.attr('stroke', colors.slate)
 						.attr('stroke-width', 0.5)
 						.attr('opacity', 0.4)
 						.attr('pointer-events', 'none');
@@ -2137,7 +2142,7 @@
 					.attr('x2', CW - PAD.r)
 					.attr('y1', CH - PAD.b)
 					.attr('y2', CH - PAD.b)
-					.attr('stroke', colors.warmGray)
+					.attr('stroke', colors.slate)
 					.attr('stroke-width', 0.75);
 
 				// Y labels
@@ -2147,16 +2152,16 @@
 					.attr('y', PAD.t + 1)
 					.attr('text-anchor', 'end')
 					.attr('dominant-baseline', 'hanging')
-					.style('font-size', '8px')
-					.style('fill', colors.warmGray)
+					.style('font-size', '13px')
+					.style('fill', colors.slate)
 					.text(fmtY(domMax));
 				g.append('text')
 					.attr('x', PAD.l - 3)
 					.attr('y', CH - PAD.b)
 					.attr('text-anchor', 'end')
 					.attr('dominant-baseline', 'auto')
-					.style('font-size', '8px')
-					.style('fill', colors.warmGray)
+					.style('font-size', '13px')
+					.style('fill', colors.slate)
 					.text('0');
 				if (yTicks.length > 1) {
 					const mid = yTicks[Math.floor(yTicks.length / 2)];
@@ -2165,15 +2170,15 @@
 						.attr('y', ySc(mid))
 						.attr('text-anchor', 'end')
 						.attr('dominant-baseline', 'middle')
-						.style('font-size', '7.5px')
-						.style('fill', colors.warmGray)
+						.style('font-size', '11px')
+						.style('fill', colors.slate)
 						.text(fmtY(mid));
 					g.append('line')
 						.attr('x1', PAD.l - 2)
 						.attr('x2', PAD.l)
 						.attr('y1', ySc(mid))
 						.attr('y2', ySc(mid))
-						.attr('stroke', colors.warmGray)
+						.attr('stroke', colors.slate)
 						.attr('stroke-width', 0.5);
 				}
 
@@ -2182,15 +2187,15 @@
 					g.append('text')
 						.attr('x', PAD.l)
 						.attr('y', CH - PAD.b + 12)
-						.style('font-size', '8px')
-						.style('fill', colors.warmGray)
+						.style('font-size', '13px')
+						.style('fill', colors.slate)
 						.text('1960');
 					g.append('text')
 						.attr('x', CW - PAD.r)
 						.attr('y', CH - PAD.b + 12)
 						.attr('text-anchor', 'end')
-						.style('font-size', '8px')
-						.style('fill', colors.warmGray)
+						.style('font-size', '13px')
+						.style('fill', colors.slate)
 						.text('2020');
 				}
 
@@ -2198,7 +2203,7 @@
 				g.append('path')
 					.attr('d', lineFn(ySc)(series))
 					.attr('fill', 'none')
-					.attr('stroke', colors.sageDark)
+					.attr('stroke', colors.sky)
 					.attr('stroke-width', 1.75)
 					.attr('clip-path', `url(#${clipId})`)
 					.attr('pointer-events', 'none');
@@ -2208,7 +2213,7 @@
 					.append('line')
 					.attr('y1', PAD.t)
 					.attr('y2', CH - PAD.b)
-					.attr('stroke', colors.warmGray)
+					.attr('stroke', colors.slate)
 					.attr('stroke-width', 0.75)
 					.attr('stroke-dasharray', '2,2')
 					.style('opacity', 0)
@@ -2216,7 +2221,7 @@
 				const dot = g
 					.append('circle')
 					.attr('r', 3)
-					.attr('fill', colors.sageDark)
+					.attr('fill', colors.sky)
 					.attr('stroke', colors.canvas)
 					.attr('stroke-width', 1.5)
 					.style('opacity', 0)
@@ -2241,7 +2246,7 @@
 						cursor.attr('x1', xSc(d.x)).attr('x2', xSc(d.x)).style('opacity', 0.5);
 						box.show(
 							{ lake, species: SPECIES_LABELS[sp], year: d.x, catch: d.y.toLocaleString() },
-							colors.sageDark
+							colors.sky
 						);
 					})
 					.on('mouseleave', function () {

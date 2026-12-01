@@ -215,9 +215,9 @@
 			.attr('aria-label', 'Chart legend');
 
 		const legendItems = [
-			{ color: colors.sageDark, label: 'AI incidents per month (left axis)', shape: 'rect' },
+			{ color: colors.sky, label: 'AI incidents per month (left axis)', shape: 'rect' },
 			{
-				color: colors.roseDark,
+				color: colors.coral,
 				label: 'Significant AI releases per month (right axis)',
 				shape: 'line'
 			}
@@ -263,8 +263,8 @@
 				.attr('x', 20)
 				.attr('y', 9)
 				.style('font-family', type.sans)
-				.style('font-size', '11px')
-				.style('fill', colors.warmGray)
+				.style('font-size', '13px')
+				.style('fill', colors.slate)
 				.text(item.label);
 
 			lx += itemG.node().getBBox().width + 24;
@@ -308,7 +308,7 @@
 			.attr('width', x.bandwidth())
 			.attr('height', (d) => chartH - yLeft(d.incidents))
 			.attr('rx', spacing.cornerRadius)
-			.attr('fill', colors.sageDark)
+			.attr('fill', colors.sky)
 			.attr('opacity', 0.75)
 			.style('cursor', 'pointer');
 
@@ -322,7 +322,7 @@
 		g.append('path')
 			.datum(data)
 			.attr('fill', 'none')
-			.attr('stroke', colors.roseDark)
+			.attr('stroke', colors.coral)
 			.attr('stroke-width', spacing.strokeWidth)
 			.attr('d', lineGen)
 			.attr('pointer-events', 'none');
@@ -335,7 +335,7 @@
 			.attr('cx', (d) => x(d.key) + x.bandwidth() / 2)
 			.attr('cy', (d) => yRight(d.aiEvents))
 			.attr('r', spacing.dotRadius - 1)
-			.attr('fill', colors.roseDark)
+			.attr('fill', colors.coral)
 			.attr('pointer-events', 'none');
 
 		// --- Left Y axis (incidents) ---
@@ -352,7 +352,7 @@
 			.selectAll('text')
 			.style('font-family', type.sans)
 			.style('font-size', `${type.axisLabel}px`)
-			.style('fill', colors.warmGray);
+			.style('fill', colors.slate);
 
 		// Left axis label
 		g.append('text')
@@ -361,8 +361,8 @@
 			.attr('y', -spacing.marginDefault.left + 14)
 			.attr('text-anchor', 'middle')
 			.style('font-family', type.sans)
-			.style('font-size', '11px')
-			.style('fill', colors.sageDark)
+			.style('font-size', '13px')
+			.style('fill', colors.sky)
 			.text('Incidents per month');
 
 		// --- Right Y axis (AI events) ---
@@ -380,7 +380,7 @@
 			.selectAll('text')
 			.style('font-family', type.sans)
 			.style('font-size', `${type.axisLabel}px`)
-			.style('fill', colors.warmGray);
+			.style('fill', colors.slate);
 
 		// Right axis label
 		g.append('text')
@@ -389,8 +389,8 @@
 			.attr('y', -(chartW + R - 12))
 			.attr('text-anchor', 'middle')
 			.style('font-family', type.sans)
-			.style('font-size', '11px')
-			.style('fill', colors.roseDark)
+			.style('font-size', '13px')
+			.style('fill', colors.coral)
 			.text('AI releases per month');
 
 		// --- X axis (quarterly labels) ---
@@ -419,7 +419,7 @@
 			.selectAll('text')
 			.style('font-family', type.sans)
 			.style('font-size', `${type.axisLabel}px`)
-			.style('fill', colors.warmGray);
+			.style('fill', colors.slate);
 
 		// --- Wire DataBox to bars ---
 		let activeBar = null;
@@ -453,7 +453,7 @@
 						incidents: String(d.incidents),
 						aiEvents: String(d.aiEvents)
 					},
-					colors.sageDark
+					colors.sky
 				);
 			});
 

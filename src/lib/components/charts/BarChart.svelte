@@ -145,7 +145,7 @@
 			.attr('role', 'list')
 			.attr('aria-label', 'Colour legend');
 
-		const legendSpacing = Math.min(110, (chartW - 20) / groups.length);
+		const legendSpacing = Math.min(130, (chartW - 20) / groups.length);
 		groups.forEach((grp, i) => {
 			const lx = i * legendSpacing;
 			if (lx + legendSpacing > chartW) return;
@@ -163,9 +163,9 @@
 				.append('text')
 				.attr('x', lx + 14)
 				.attr('y', 9)
-				.style('fill', colors.warmGray)
+				.style('fill', colors.slate)
 				.style('font-family', type.sans)
-				.style('font-size', '11px')
+				.style('font-size', '13px')
 				.text(grp);
 		});
 
@@ -210,8 +210,8 @@
 			.call((ax) => ax.select('.domain').remove())
 			.selectAll('text')
 			.style('font-family', type.sans)
-			.style('font-size', `${type.axisLabel}px`)
-			.style('fill', colors.warmGray)
+			.style('font-size', categories.length > 20 ? '11px' : `${type.axisLabel}px`)
+			.style('fill', colors.slate)
 			.text((d) => isoMap[d] ?? d);
 
 		// Y axis
@@ -228,7 +228,7 @@
 			.selectAll('text')
 			.style('font-family', type.sans)
 			.style('font-size', `${type.axisLabel}px`)
-			.style('fill', colors.warmGray);
+			.style('fill', colors.slate);
 
 		// --- Bars ---
 		const catGroups = g

@@ -306,9 +306,9 @@
 
 	// Clearly distinct, high-contrast colours per group
 	const groupColors = {
-		'High income': '#2D5016', // deep forest green
-		'Middle income': '#8B4513', // saddle brown
-		'Low income': '#1A3A5C' // deep navy blue
+		'High income': '#0f9aa0', // deep forest green
+		'Middle income': '#e0a21a', // saddle brown
+		'Low income': '#1f86cc' // deep navy blue
 	};
 
 	const groupLabels = {
@@ -452,8 +452,8 @@
 			.attr('x', 24)
 			.attr('y', 12)
 			.style('font-family', type.sans)
-			.style('font-size', '11px')
-			.style('fill', colors.warmGray)
+			.style('font-size', '13px')
+			.style('fill', colors.slate)
 			.text('Domestic (10.4)');
 		lgG
 			.append('line')
@@ -461,7 +461,7 @@
 			.attr('x2', 143)
 			.attr('y1', 8)
 			.attr('y2', 8)
-			.attr('stroke', colors.roseDark)
+			.attr('stroke', colors.coral)
 			.attr('stroke-width', 1.5)
 			.attr('stroke-dasharray', '4,3');
 		lgG
@@ -469,8 +469,8 @@
 			.attr('x', 149)
 			.attr('y', 12)
 			.style('font-family', type.sans)
-			.style('font-size', '11px')
-			.style('fill', colors.warmGray)
+			.style('font-size', '13px')
+			.style('fill', colors.slate)
 			.text('International (10.5)');
 
 		// ── Shared x scale ────────────────────────────────────────────────────────
@@ -526,7 +526,7 @@
 				.attr('x', 0)
 				.attr('y', -14)
 				.style('font-family', type.sans)
-				.style('font-size', '12px')
+				.style('font-size', '14px')
 				.style('font-weight', '500')
 				.style('fill', col)
 				.text(groupLabels[grp]);
@@ -570,7 +570,7 @@
 				.selectAll('text')
 				.style('font-family', type.sans)
 				.style('font-size', `${type.axisLabel}px`)
-				.style('fill', colors.warmGray);
+				.style('fill', colors.slate);
 
 			// X axis
 			panelG
@@ -588,7 +588,7 @@
 				.selectAll('text')
 				.style('font-family', type.sans)
 				.style('font-size', `${type.axisLabel}px`)
-				.style('fill', colors.warmGray);
+				.style('fill', colors.slate);
 
 			// Area fill (solid base — texture sits on top)
 			clip
@@ -612,7 +612,7 @@
 				.datum(intlData)
 				.attr('d', domLineG)
 				.attr('fill', 'none')
-				.attr('stroke', colors.roseDark)
+				.attr('stroke', colors.coral)
 				.attr('stroke-width', 1.5)
 				.attr('stroke-dasharray', '4,3');
 
@@ -648,9 +648,9 @@
 				.attr('cx', (d) => xScale(d[0]))
 				.attr('cy', (d) => y(d[1]))
 				.attr('r', 3.5)
-				.attr('fill', colors.roseDark)
+				.attr('fill', colors.coral)
 				.attr('fill-opacity', 0)
-				.attr('stroke', colors.roseDark)
+				.attr('stroke', colors.coral)
 				.attr('stroke-width', 1.5)
 				.attr('stroke-opacity', 0);
 

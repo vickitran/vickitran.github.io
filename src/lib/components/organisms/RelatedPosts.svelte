@@ -1,44 +1,40 @@
 <script lang="ts">
 	import type { BlogPost } from '$lib/utils/types';
-	import BlogPostCard from '$lib/components/molecules/BlogPostCard.svelte';
-	import ContentSection from '$lib/components/organisms/ContentSection.svelte';
 
 	export let posts: BlogPost[];
 </script>
 
-<ContentSection
-	id="related-posts"
-	title="Related Posts"
->
-	<div class="simple-grid">
+<nav aria-labelledby="more-posts">
+	<h2 id="more-posts">More posts</h2>
+	<ul>
 		{#each posts as post}
-			<BlogPostCard
-				slug={post.slug}
-				title={post.title}
-				excerpt={post.excerpt}
-				tags={post.tags}
-				readingTime={post.readingTime}
-				showImage={false}
-			/>
+			<li><a href="/{post.slug}/">{post.title}</a></li>
 		{/each}
-	</div>
-</ContentSection>
+	</ul>
+	<p><a href="/#writing">← Back to the blanket</a></p>
+</nav>
 
-<style lang="scss">
-	@import '$lib/scss/breakpoints.scss';
+<style>
+	h2 {
+		margin: 0 0 14px;
+		font-size: 22px;
+		font-weight: 600;
+	}
 
-	.simple-grid {
-		width: 100%;
-		display: grid;
-		grid-template-columns: 1fr 1fr 1fr;
-		grid-gap: 20px;
+	ul {
+		list-style: none;
+		margin: 0;
+		font-size: 19px;
+		line-height: 1.4;
+	}
 
-		@media (max-width: 1070px) {
-			grid-template-columns: 1fr 1fr;
-		}
+	p {
+		margin: 26px 0 0;
+		font-size: 19px;
+		font-weight: 500;
+	}
 
-		@include for-tablet-portrait-down {
-			grid-template-columns: 1fr;
-		}
+	li {
+		margin: 8px 0;
 	}
 </style>

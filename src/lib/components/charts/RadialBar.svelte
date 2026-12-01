@@ -2,7 +2,7 @@
 	import { onMount } from 'svelte';
 	import * as d3 from 'd3';
 	import { colors, type, spacing } from '$lib/chartUtils/theme.js';
-	import { createSvg, createDataBox, addA11yTable } from '$lib/chartUtils/utils.js';
+	import { createSvg, createDataBox, addFurniture, addA11yTable } from '$lib/chartUtils/utils.js';
 	// --- Props ---
 
 	export let data;
@@ -12,9 +12,9 @@
 	// mode: 'fixed' | 'mobile' — controls which dataset is shown
 	export let mode = 'fixed';
 
-	const SAGE = colors.sageDark;
-	const ROSE = colors.roseDark;
-	const AMBER = colors.amber;
+	const SAGE = colors.sky;
+	const ROSE = colors.coral;
+	const AMBER = colors.butter;
 
 	// 280° sweep centred on top — starts at -140° (upper-left), ends at +140° (upper-right)
 	// 80° gap sits at the bottom
@@ -92,27 +92,7 @@
 
 		const svg = createSvg(container, { width, height, ariaLabel: `${ds.label} — radial bar chart` });
 
-		// ── Title ────────────────────────────────────────────────────────────────
-
-		svg
-			.append('text')
-			.attr('x', cx)
-			.attr('y', 28)
-			.attr('text-anchor', 'middle')
-			.style('font-family', "'Georgia', serif")
-			.style('font-size', `${type.chartTitle}px`)
-			.style('fill', colors.ink)
-			.text(ds.label);
-
-		svg
-			.append('text')
-			.attr('x', cx)
-			.attr('y', 46)
-			.attr('text-anchor', 'middle')
-			.style('font-family', type.sans)
-			.style('font-size', `${type.footnote}px`)
-			.style('fill', colors.warmGray)
-			.text(`${ds.unit} · Source: ${source}`);
+		addFurniture(svg, { width, height, title: ds.label, subtitle: `Speed in ${ds.unit}`, source });
 
 		// ── Legend ───────────────────────────────────────────────────────────────
 
@@ -139,7 +119,7 @@
 					.attr('x', lx + 22)
 					.attr('y', 9)
 					.style('font-size', `${type.footnote}px`)
-					.style('fill', colors.warmGray)
+					.style('fill', colors.slate)
 					.style('font-family', type.sans)
 					.text(l.label);
 				lx += 140;
@@ -156,7 +136,7 @@
 					.attr('x', lx + 14)
 					.attr('y', 9)
 					.style('font-size', `${type.footnote}px`)
-					.style('fill', colors.warmGray)
+					.style('fill', colors.slate)
 					.style('font-family', type.sans)
 					.text(l.label);
 				lx += l.label.length * 7 + 20;
@@ -246,7 +226,7 @@
 					.attr('y', ct.y + 4)
 					.attr('text-anchor', ct.x >= cx ? 'start' : 'end')
 					.style('font-size', `${type.footnote}px`)
-					.style('fill', colors.warmGray)
+					.style('fill', colors.slate)
 					.style('font-family', type.sans)
 					.text(`${t} ${ds.unit}`);
 			}
@@ -379,21 +359,11 @@
 			.attr('y', avgC.y + 4)
 			.attr('text-anchor', avgRight ? 'start' : 'end')
 			.style('font-size', `${type.footnote}px`)
-			.style('fill', AMBER)
+			.style('fill', colors.ink)
 			.style('font-family', type.sans)
 			.text(`avg ${ds.avg} ${ds.unit}`);
 
 		// ── Footer ────────────────────────────────────────────────────────────────
-
-		svg
-			.append('text')
-			.attr('x', cx)
-			.attr('y', height - 8)
-			.attr('text-anchor', 'middle')
-			.style('font-family', type.sans)
-			.style('font-size', `${type.footnote}px`)
-			.style('fill', colors.warmGray)
-			.text(`Source: ${source} · Victoria Labmayr`);
 
 		// ── A11y table ────────────────────────────────────────────────────────────
 
@@ -423,11 +393,11 @@
 		<button
 			on:click={() => switchMode('fixed')}
 			style="
-				padding: 5px 14px; font-size: 12px; border-radius: 20px; cursor: pointer;
+				padding: 5px 14px; font-size: 14px; border-radius: 20px; cursor: pointer;
 				font-family: {type.sans}; transition: all .15s;
-				background: {currentMode === 'fixed' ? colors.sageDark : 'transparent'};
-				border: 0.5px solid {currentMode === 'fixed' ? colors.sageDark : colors.warmGray};
-				color: {currentMode === 'fixed' ? colors.canvas : colors.warmGray};
+				background: {currentMode === 'fixed' ? colors.sky : 'transparent'};
+				border: 0.5px solid {currentMode === 'fixed' ? colors.sky : colors.slate};
+				color: {currentMode === 'fixed' ? colors.canvas : colors.slate};
 			"
 		>
 			Fixed broadband
@@ -435,11 +405,11 @@
 		<button
 			on:click={() => switchMode('mobile')}
 			style="
-				padding: 5px 14px; font-size: 12px; border-radius: 20px; cursor: pointer;
+				padding: 5px 14px; font-size: 14px; border-radius: 20px; cursor: pointer;
 				font-family: {type.sans}; transition: all .15s;
-				background: {currentMode === 'mobile' ? colors.sageDark : 'transparent'};
-				border: 0.5px solid {currentMode === 'mobile' ? colors.sageDark : colors.warmGray};
-				color: {currentMode === 'mobile' ? colors.canvas : colors.warmGray};
+				background: {currentMode === 'mobile' ? colors.sky : 'transparent'};
+				border: 0.5px solid {currentMode === 'mobile' ? colors.sky : colors.slate};
+				color: {currentMode === 'mobile' ? colors.canvas : colors.slate};
 			"
 		>
 			Mobile

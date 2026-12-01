@@ -172,7 +172,7 @@
 	.proclamation {
 		margin: 2rem auto;
 		padding: 40px 48px 32px;
-		border: 1px solid #c8c3b8;
+		border: 1px solid #c3ccd2;
 		position: relative;
 	}
 
@@ -200,18 +200,18 @@
 	.wordmark-en {
 		font-size: 13px;
 		font-weight: 500;
-		color: #1c2b1a;
+		color: #1d2429;
 		letter-spacing: 0.01em;
 	}
 	.wordmark-fr {
-		font-size: 11px;
+		font-size: 13px;
 		font-weight: 400;
-		color: #8a8780;
+		color: #5d686f;
 		letter-spacing: 0.01em;
 	}
 	.reg-no {
-		font-size: 10px;
-		color: #8a8780;
+		font-size: 13px;
+		color: #5d686f;
 		letter-spacing: 0.06em;
 		text-transform: uppercase;
 	}
@@ -228,43 +228,43 @@
 		margin-bottom: 20px;
 	}
 	.doc-type {
-		font-size: 10px;
+		font-size: 13px;
 		letter-spacing: 0.1em;
 		text-transform: uppercase;
-		color: #8a8780;
+		color: #5d686f;
 		margin-bottom: 6px;
 	}
 	.doc-title {
-		font-family: 'Georgia', 'Times New Roman', serif;
+		font-family: var(--font--chart);
 		font-size: 20px;
 		font-weight: 400;
 		line-height: 1.25;
-		color: #1c2b1a;
+		color: #1d2429;
 		margin-bottom: 6px;
 	}
 	.doc-subtitle {
 		font-size: 13px;
-		color: #3d5c3a;
+		color: #1f86cc;
 		font-style: italic;
 	}
 
 	/* ── Whereas ── */
 	.whereas-block {
-		border-left: 2px solid #d4e6d1;
+		border-left: 2px solid #e3f0f9;
 		padding-left: 16px;
 		margin-bottom: 24px;
 	}
 	.whereas {
-		font-size: 12px;
+		font-size: 14px;
 		line-height: 1.7;
-		color: #1c2b1a;
+		color: #1d2429;
 		margin-bottom: 10px;
 	}
 	.whereas:last-child {
 		margin-bottom: 0;
 	}
 	.whereas strong {
-		color: #3d5c3a;
+		color: #1f86cc;
 		font-weight: 500;
 	}
 
@@ -280,37 +280,37 @@
 		gap: 0;
 	}
 	.table-header-row {
-		border-bottom: 1.5px solid #1c2b1a;
+		border-bottom: 1.5px solid #1d2429;
 		padding-bottom: 6px;
 		margin-bottom: 2px;
 	}
 	.table-row {
-		border-bottom: 0.5px solid #e5e3dc;
+		border-bottom: 0.5px solid #e6eaed;
 		padding: 5px 0;
 	}
 	.table-row:last-child {
-		border-bottom: 1px solid #1c2b1a;
+		border-bottom: 1px solid #1d2429;
 	}
 	.surplus-row {
 		opacity: 0.65;
 	}
 	.col-country {
-		font-size: 12px;
+		font-size: 14px;
 		font-weight: 500;
-		color: #1c2b1a;
+		color: #1d2429;
 		padding-right: 12px;
 		display: flex;
 		align-items: center;
 		gap: 6px;
 	}
 	.leaf-bullet {
-		font-size: 10px;
+		font-size: 13px;
 		opacity: 0.5;
 	}
 	.col-rate {
-		font-size: 9px;
+		font-size: 13px;
 		font-weight: 500;
-		color: #8a8780;
+		color: #5d686f;
 		text-align: center;
 		letter-spacing: 0.04em;
 		text-transform: uppercase;
@@ -338,8 +338,8 @@
 		color: #0f4a44;
 	}
 	.pill-surplus {
-		background: #e5e3dc;
-		color: #8a8780;
+		background: #e6eaed;
+		color: #5d686f;
 	}
 	.pill-gold {
 		background: #f0b429;
@@ -348,10 +348,10 @@
 
 	/* ── Formula note ── */
 	.formula-note {
-		font-size: 11px;
-		color: #8a8780;
+		font-size: 13px;
+		color: #5d686f;
 		line-height: 1.6;
-		border-top: 0.5px solid #e5e3dc;
+		border-top: 0.5px solid #e6eaed;
 		padding-top: 12px;
 		margin-bottom: 16px;
 	}
@@ -362,7 +362,7 @@
 		justify-content: space-between;
 		align-items: flex-end;
 		gap: 16px;
-		border-top: 1px solid #8a8780;
+		border-top: 1px solid #5d686f;
 		padding-top: 10px;
 	}
 	.footer-left {
@@ -371,25 +371,25 @@
 		gap: 3px;
 	}
 	.doc-footer > .footer-left > div:first-child {
-		font-size: 11px;
+		font-size: 13px;
 		font-weight: 500;
-		color: #3d5c3a;
+		color: #1f86cc;
 	}
 	.footer-source {
-		font-size: 11px;
-		color: #8a8780;
+		font-size: 13px;
+		color: #5d686f;
 	}
 	.footer-disclaimer {
-		font-size: 10px;
-		color: #8a8780;
+		font-size: 13px;
+		color: #5d686f;
 		font-style: italic;
 		max-width: 440px;
 		line-height: 1.5;
 	}
 	.footer-byline {
-		font-size: 11px;
+		font-size: 13px;
 		font-weight: 500;
-		color: #3d5c3a;
+		color: #1f86cc;
 		white-space: nowrap;
 		flex-shrink: 0;
 	}
@@ -403,5 +403,22 @@
 		clip: rect(0, 0, 0, 0);
 		white-space: nowrap;
 		border: 0;
+	}
+	@media (max-width: 600px) {
+		.proclamation {
+			padding: 28px 16px 24px;
+		}
+		.table-section {
+			overflow-x: auto;
+		}
+		.letterhead {
+			flex-wrap: wrap;
+			gap: 10px;
+		}
+	}
+	.col-sub {
+		display: block;
+		letter-spacing: 0;
+		text-transform: none;
 	}
 </style>

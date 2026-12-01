@@ -1160,7 +1160,7 @@
 			.selectAll('text')
 			.style('font-family', type.sans)
 			.style('font-size', `${type.axisLabel}px`)
-			.style('fill', colors.warmGray);
+			.style('fill', colors.slate);
 
 		g.append('g')
 			.attr('transform', `translate(0, 0)`)
@@ -1176,7 +1176,7 @@
 			.selectAll('text')
 			.style('font-family', type.sans)
 			.style('font-size', `${type.axisLabel}px`)
-			.style('fill', colors.warmGray);
+			.style('fill', colors.slate);
 
 		// ── Rows ─────────────────────────────────────────────────
 		const rows = g
@@ -1195,7 +1195,7 @@
 			.attr('x2', (d) => x(Math.max(d.urban_r, d.rural_r)))
 			.attr('y1', 0)
 			.attr('y2', 0)
-			.attr('stroke', (d) => (bigGap(d) ? colors.roseMid : colors.gridLine))
+			.attr('stroke', (d) => (bigGap(d) ? colors.coralMid : colors.gridLine))
 			.attr('stroke-width', (d) => (bigGap(d) ? 1.5 : 1))
 			.attr('opacity', 0.85);
 
@@ -1205,8 +1205,8 @@
 			.attr('cx', (d) => x(d.rural_r))
 			.attr('cy', 0)
 			.attr('r', DOT_R)
-			.attr('fill', (d) => (bigGap(d) ? colors.amber : colors.sageMid))
-			.attr('stroke', (d) => (bigGap(d) ? colors.amber : 'none'))
+			.attr('fill', (d) => (bigGap(d) ? colors.butter : colors.skyMid))
+			.attr('stroke', (d) => (bigGap(d) ? colors.butter : 'none'))
 			.attr('stroke-width', 0)
 			.attr('opacity', 0.9)
 			.style('cursor', 'pointer');
@@ -1217,7 +1217,7 @@
 			.attr('cx', (d) => x(d.urban_r))
 			.attr('cy', 0)
 			.attr('r', DOT_R)
-			.attr('fill', (d) => (bigGap(d) ? colors.sageDark : colors.sageDark))
+			.attr('fill', (d) => (bigGap(d) ? colors.sky : colors.sky))
 			.attr('opacity', 0.9)
 			.style('cursor', 'pointer');
 
@@ -1229,8 +1229,8 @@
 			.attr('dy', '0.35em')
 			.attr('text-anchor', 'end')
 			.style('font-family', type.sans)
-			.style('font-size', `${Math.max(9, Math.min(11, ROW_H * 0.72))}px`)
-			.style('fill', (d) => (bigGap(d) ? colors.ink : colors.warmGray))
+			.style('font-size', `${Math.max(11, Math.min(13, ROW_H * 0.9))}px`)
+			.style('fill', (d) => (bigGap(d) ? colors.ink : colors.slate))
 			.style('font-weight', (d) => (bigGap(d) ? type.medium : type.regular))
 			.text((d) => d.country);
 
@@ -1249,7 +1249,7 @@
 					rural: `${d.rural_r.toFixed(1)}%`,
 					gap: gapStr
 				},
-				d.gap >= 0 ? colors.sageDark : colors.amber
+				d.gap >= 0 ? colors.sky : colors.butter
 			);
 
 			// Dim all rows, highlight selected
@@ -1262,7 +1262,7 @@
 			sel.selectAll('line').attr('opacity', 1);
 			sel
 				.select('text')
-				.style('fill', d.gap >= 0 ? colors.sageDark : colors.amber)
+				.style('fill', d.gap >= 0 ? colors.sky : colors.butter)
 				.style('font-weight', type.medium);
 		}
 
@@ -1271,7 +1271,7 @@
 			rows.selectAll('line').attr('opacity', 0.85);
 			rows
 				.selectAll('text')
-				.style('fill', (d) => (bigGap(d) ? colors.ink : colors.warmGray))
+				.style('fill', (d) => (bigGap(d) ? colors.ink : colors.slate))
 				.style('font-weight', (d) => (bigGap(d) ? type.medium : type.regular));
 		}
 
@@ -1286,7 +1286,7 @@
 
 		// ── Legend (SVG root, between subtitle and databox) ──────
 		const DOT_R_LEG = 4;
-		const LI = 110;
+		const LI = 135;
 		const leg = svg.append('g').attr('transform', `translate(${spacing.marginDefault.left}, 58)`);
 
 		// Urban
@@ -1295,14 +1295,14 @@
 			.attr('cx', 0)
 			.attr('cy', 0)
 			.attr('r', DOT_R_LEG)
-			.attr('fill', colors.sageDark);
+			.attr('fill', colors.sky);
 		leg
 			.append('text')
 			.attr('x', DOT_R_LEG + 6)
 			.attr('y', 0)
 			.attr('dy', '0.35em')
 			.style('font-family', type.sans)
-			.style('font-size', '11px')
+			.style('font-size', '13px')
 			.style('fill', colors.ink)
 			.text('Urban');
 
@@ -1312,14 +1312,14 @@
 			.attr('cx', LI)
 			.attr('cy', 0)
 			.attr('r', DOT_R_LEG)
-			.attr('fill', colors.sageMid);
+			.attr('fill', colors.skyMid);
 		leg
 			.append('text')
 			.attr('x', LI + DOT_R_LEG + 6)
 			.attr('y', 0)
 			.attr('dy', '0.35em')
 			.style('font-family', type.sans)
-			.style('font-size', '11px')
+			.style('font-size', '13px')
 			.style('fill', colors.ink)
 			.text('Rural');
 
@@ -1329,14 +1329,14 @@
 			.attr('cx', LI * 2)
 			.attr('cy', 0)
 			.attr('r', DOT_R_LEG)
-			.attr('fill', colors.amber);
+			.attr('fill', colors.butter);
 		leg
 			.append('text')
 			.attr('x', LI * 2 + DOT_R_LEG + 6)
 			.attr('y', 0)
 			.attr('dy', '0.35em')
 			.style('font-family', type.sans)
-			.style('font-size', '11px')
+			.style('font-size', '13px')
 			.style('fill', colors.ink)
 			.text('Rural (>20 pp gap)');
 
@@ -1347,7 +1347,7 @@
 			.attr('x2', LI * 3 + 26)
 			.attr('y1', 0)
 			.attr('y2', 0)
-			.attr('stroke', colors.roseMid)
+			.attr('stroke', colors.coralMid)
 			.attr('stroke-width', 1.5);
 		leg
 			.append('text')
@@ -1355,7 +1355,7 @@
 			.attr('y', 0)
 			.attr('dy', '0.35em')
 			.style('font-family', type.sans)
-			.style('font-size', '11px')
+			.style('font-size', '13px')
 			.style('fill', colors.ink)
 			.text('Gap >20 pp');
 

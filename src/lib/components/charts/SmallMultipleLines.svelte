@@ -191,7 +191,7 @@
 				.attr('x', PAD.l)
 				.attr('y', LABEL_H - 3)
 				.style('font-family', type.sans)
-				.style('font-size', '9px')
+				.style('font-size', '13px')
 				.style('font-weight', 500)
 				.style('fill', colors.ink)
 				.text(label);
@@ -224,7 +224,7 @@
 					.attr('class', `vl-ghost vl-ghost-${oi}`)
 					.attr('d', lineFn(yGlobal)(other[seriesKey]))
 					.attr('fill', 'none')
-					.attr('stroke', colors.warmGray)
+					.attr('stroke', colors.slate)
 					.attr('stroke-width', 0.75)
 					.attr('opacity', 0.35);
 			});
@@ -237,7 +237,7 @@
 					.attr('x2', CW - PAD.r)
 					.attr('y1', ySc(t))
 					.attr('y2', ySc(t))
-					.attr('stroke', colors.warmGray)
+					.attr('stroke', colors.slate)
 					.attr('stroke-width', 0.5)
 					.attr('opacity', 0.4)
 					.attr('pointer-events', 'none');
@@ -258,7 +258,7 @@
 				.attr('x2', CW - PAD.r)
 				.attr('y1', CH - PAD.b)
 				.attr('y2', CH - PAD.b)
-				.attr('stroke', colors.warmGray)
+				.attr('stroke', colors.slate)
 				.attr('stroke-width', 0.75);
 
 			// Y axis labels: max + zero on the axis spine
@@ -268,16 +268,16 @@
 				.attr('y', PAD.t + 1)
 				.attr('text-anchor', 'end')
 				.attr('dominant-baseline', 'hanging')
-				.style('font-size', '8px')
-				.style('fill', colors.warmGray)
+				.style('font-size', '13px')
+				.style('fill', colors.slate)
 				.text(fmtY(yDomMax));
 			pg.append('text')
 				.attr('x', PAD.l - 3)
 				.attr('y', CH - PAD.b)
 				.attr('text-anchor', 'end')
 				.attr('dominant-baseline', 'auto')
-				.style('font-size', '8px')
-				.style('fill', colors.warmGray)
+				.style('font-size', '13px')
+				.style('fill', colors.slate)
 				.text('0');
 
 			// Mid-tick
@@ -288,15 +288,15 @@
 					.attr('y', ySc(mid))
 					.attr('text-anchor', 'end')
 					.attr('dominant-baseline', 'middle')
-					.style('font-size', '7.5px')
-					.style('fill', colors.warmGray)
+					.style('font-size', '11px')
+					.style('fill', colors.slate)
 					.text(fmtY(mid));
 				pg.append('line')
 					.attr('x1', PAD.l - 2)
 					.attr('x2', PAD.l)
 					.attr('y1', ySc(mid))
 					.attr('y2', ySc(mid))
-					.attr('stroke', colors.warmGray)
+					.attr('stroke', colors.slate)
 					.attr('stroke-width', 0.5);
 			}
 
@@ -305,7 +305,7 @@
 				.append('path')
 				.attr('d', lineFn(ySc)(series))
 				.attr('fill', 'none')
-				.attr('stroke', colors.sageDark)
+				.attr('stroke', colors.sky)
 				.attr('stroke-width', 1.75)
 				.attr('clip-path', `url(#${clipId})`)
 				.attr('pointer-events', 'none');
@@ -315,7 +315,7 @@
 				.append('line')
 				.attr('y1', PAD.t)
 				.attr('y2', CH - PAD.b)
-				.attr('stroke', colors.warmGray)
+				.attr('stroke', colors.slate)
 				.attr('stroke-width', 0.75)
 				.attr('stroke-dasharray', '2,2')
 				.style('opacity', 0)
@@ -325,7 +325,7 @@
 			const dot = pg
 				.append('circle')
 				.attr('r', 3)
-				.attr('fill', colors.sageDark)
+				.attr('fill', colors.sky)
 				.attr('stroke', colors.canvas)
 				.attr('stroke-width', 1.5)
 				.style('opacity', 0)
@@ -335,15 +335,15 @@
 			pg.append('text')
 				.attr('x', PAD.l)
 				.attr('y', CH - PAD.b + 12)
-				.style('font-size', '8px')
-				.style('fill', colors.warmGray)
+				.style('font-size', '13px')
+				.style('fill', colors.slate)
 				.text(String(xDomain[0]));
 			pg.append('text')
 				.attr('x', CW - PAD.r)
 				.attr('y', CH - PAD.b + 12)
 				.attr('text-anchor', 'end')
-				.style('font-size', '8px')
-				.style('fill', colors.warmGray)
+				.style('font-size', '13px')
+				.style('fill', colors.slate)
 				.text(String(xDomain[1]));
 
 			// Transparent hit rect over the entire cell (label + plot)
@@ -381,7 +381,7 @@
 					activatePanel(idx, pi);
 					const d = series[pi];
 					box.show({ label, x: d[xKey], y: d[yKey], value: d[yKey], name: label });
-					box.setColor(colors.sageDark);
+					box.setColor(colors.sky);
 				})
 				.on('mouseleave', () => {
 					if (activeIdx === null) deactivateAll();
@@ -397,7 +397,7 @@
 						activatePanel(idx, pi);
 						const d = series[pi];
 						box.show({ label, x: d[xKey], y: d[yKey], value: d[yKey], name: label });
-						box.setColor(colors.sageDark);
+						box.setColor(colors.sky);
 					}
 				})
 				.on('keydown', function (event) {
@@ -412,7 +412,7 @@
 						activatePanel(idx, 0);
 						const d = series[0];
 						box.show({ label, x: d[xKey], y: d[yKey], value: d[yKey], name: label });
-						box.setColor(colors.sageDark);
+						box.setColor(colors.sky);
 					}
 				});
 		});
@@ -452,7 +452,7 @@
 			panelEls.forEach(({ totalLine, dot, cursor, ghostG, series, idx, ySc }) => {
 				const isSel = idx === selIdx;
 				totalLine
-					.attr('stroke', isSel ? colors.sageDark : colors.sageMid)
+					.attr('stroke', isSel ? colors.sky : colors.skyMid)
 					.attr('stroke-width', isSel ? 2.25 : 1.25)
 					.attr('opacity', isSel ? 1 : 0.15);
 				ghostG.attr('opacity', isSel ? 0.8 : 0.3);
@@ -471,7 +471,7 @@
 
 		function deactivateAll() {
 			panelEls.forEach(({ totalLine, dot, cursor, ghostG }) => {
-				totalLine.attr('stroke', colors.sageDark).attr('stroke-width', 1.75).attr('opacity', 1);
+				totalLine.attr('stroke', colors.sky).attr('stroke-width', 1.75).attr('opacity', 1);
 				ghostG.attr('opacity', 0.65);
 				dot.style('opacity', 0);
 				cursor.style('opacity', 0);

@@ -100,9 +100,9 @@
 				.append('text')
 				.attr('x', lx + 14)
 				.attr('y', 9)
-				.style('fill', colors.warmGray)
+				.style('fill', colors.slate)
 				.style('font-family', type.sans)
-				.style('font-size', '11px')
+				.style('font-size', '13px')
 				.text(grp);
 		});
 
@@ -165,7 +165,7 @@
 					.attr('aria-hidden', 'true')
 					.style('fill', colors.canvas)
 					.style('font-family', type.sans)
-					.style('font-size', '11px')
+					.style('font-size', '13px')
 					.style('opacity', 0.8)
 					.text(d.data.value.toLocaleString());
 			}

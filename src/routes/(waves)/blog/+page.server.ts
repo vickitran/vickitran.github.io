@@ -1,7 +1,6 @@
-import { filteredPosts } from '$lib/data/blog-posts';
+import { redirect } from '@sveltejs/kit';
 
-export async function load() {
-  return {
-    posts: filteredPosts
-  };
+// The blanket on the homepage replaced the list of posts; old links still work.
+export function load() {
+	throw redirect(308, '/');
 }

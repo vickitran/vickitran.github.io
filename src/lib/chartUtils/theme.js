@@ -1,53 +1,51 @@
-// vl-theme — design tokens
-// Import what you need: import { colors, spacing } from '$lib/theme.js'
+// Chart style: pure white, Newsreader, five clear colours, hairline grids.
+// Import what you need: import { colors, type, spacing } from '$lib/chartUtils/theme.js'
 
 export const colors = {
-	ink: '#1C2B1A',
-	canvas: '#F5F0E8',
+	ink: '#1d2429',
+	canvas: '#ffffff',
 
-	sageDark: '#3D5C3A',
-	sageMid: '#6B8C65',
-	sageLight: '#A8C2A3',
-	sagePale: '#D4E6D1',
+	sky: '#1f86cc',
+	skyMid: '#69aedd',
+	skyLight: '#a8d0ec',
+	skyPale: '#e3f0f9',
 
-	roseDark: '#A8324A',
-	roseMid: '#E07088',
-	roseLight: '#F4A8B8',
-	rosePale: '#FADEDF',
+	coral: '#ea5f52',
+	coralMid: '#f0897f',
+	coralLight: '#f6b6af',
+	coralPale: '#fdebe9',
 
-	amber: '#C47A2B',
-	teal: '#2A7A6E',
-	warmGray: '#8A8780',
+	lilac: '#8a6bd1',
+	butter: '#e0a21a',
+	lagoon: '#0f9aa0',
 
-	highlight: '#A8324A',
-	uncertain: '#8A8780',
-	gridLine: '#E5E3DC'
+	slate: '#5d686f', // secondary text
+	mist: '#c3ccd2', // context marks
+	box: '#f3f6f8', // readout background
+
+	highlight: '#ea5f52',
+	uncertain: '#5d686f',
+	gridLine: '#e6eaed'
 };
 
-export const categorical = [
-	'#3D5C3A', // sage dark
-	'#A8324A', // rose dark
-	'#C47A2B', // amber
-	'#2A7A6E', // teal
-	'#6B8C65', // sage mid
-	'#D4785A', // terracotta
-	'#6B5EA8', // purple
-	'#4A6E8A', // slate blue
-	'#8C6A2A', // ochre
-	'#7A3D5C', // plum
-	'#2A6E4A', // forest
-	'#8A8780'  // warm gray (neutral fallback)
-];
+// Use in this order. Neighbours were checked for colour-blind readers; only butter is
+// below 3:1 on white, so every series needs a label. Never add a sixth: use mist.
+export const categorical = [colors.sky, colors.coral, colors.lilac, colors.butter, colors.lagoon];
+
+// Only for charts that must tell more than five groups apart and also label them.
+export const categoricalWide = [...categorical, '#69aedd', '#f0a39b', '#b9a4e6', '#efc773', '#6cc3c7'];
+
+const serif = "'Newsreader', Georgia, serif";
 
 export const type = {
-	serif: "'Georgia', 'Times New Roman', serif",
-	sans: "'Inter', 'Helvetica Neue', Arial, sans-serif",
+	serif,
+	sans: serif, // charts are set in one family
 	mono: "'JetBrains Mono', 'Fira Mono', monospace",
 	chartTitle: 18,
-	chartSubtitle: 14,
-	axisLabel: 12,
-	annotation: 12,
-	footnote: 11,
+	chartSubtitle: 15,
+	axisLabel: 14,
+	annotation: 14,
+	footnote: 14,
 	regular: 400,
 	medium: 500
 };
@@ -60,40 +58,15 @@ export const spacing = {
 	titlePad: 16,
 	annotPad: 6,
 	cornerRadius: 3,
-	dotRadius: 4,
-	strokeWidth: 1.5,
-	gridWidth: 0.5,
-	axisWidth: 0.75
+	dotRadius: 4.5,
+	strokeWidth: 2.25,
+	gridWidth: 1,
+	axisWidth: 1
 };
 
 export const furniture = {
-	title: {
-		font: "'Georgia', serif",
-		size: 18,
-		weight: 400,
-		color: '#1C2B1A',
-		leading: 1.2
-	},
-	subtitle: {
-		font: "'Inter', sans-serif",
-		size: 13,
-		weight: 400,
-		color: '#3D5C3A',
-		leading: 1.5
-	},
-	footnote: {
-		font: "'Inter', sans-serif",
-		size: 11,
-		weight: 400,
-		color: '#8A8780',
-		prefix: 'Source: '
-	},
-	byline: {
-		font: "'Inter', sans-serif",
-		size: 11,
-		weight: 500,
-		color: '#3D5C3A',
-		text: 'Victoria Labmayr'
-	}
+	title: { font: serif, size: 18, weight: 400, color: colors.ink, leading: 1.14 },
+	subtitle: { font: serif, size: 15, weight: 400, color: '#4d585f', leading: 1.4 },
+	footnote: { font: serif, size: 14, weight: 400, color: colors.slate, prefix: 'Source: ' },
+	byline: { font: serif, size: 14, weight: 400, color: colors.slate, text: 'Victoria Labmayr' }
 };
-

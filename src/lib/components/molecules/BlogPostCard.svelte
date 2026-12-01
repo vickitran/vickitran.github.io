@@ -2,6 +2,7 @@
 	import Card from '$lib/components/atoms/Card.svelte';
 	import Tag from '$lib/components/atoms/Tag.svelte';
 	import Image from '../atoms/Image.svelte';
+	import dateformat from 'dateformat';
 
 	export let title: string;
 	export let coverImage: string | undefined = undefined;
@@ -9,8 +10,13 @@
 	export let slug: string;
 	export let tags: string[] | undefined;
 	export let readingTime: string | undefined = undefined;
+	export let date: string | undefined = undefined;
+	export let updated: string | undefined = undefined;
 
 	export let showImage = true;
+
+	$: displayDate = updated || date;
+	$: dateLabel = updated ? 'Updated' : 'Published';
 </script>
 
 <Card
@@ -25,8 +31,10 @@
 	</div>
 	<div class="content" slot="content">
 		<p class="title">{title}</p>
-		{#if readingTime}
-			<div class="note">{readingTime}</div>
+		{#if displayDate || readingTime}
+			<div class="note">
+				{#if displayDate}{dateLabel} {dateformat(displayDate, 'UTC:dd mmm yyyy')}{/if}{#if displayDate && readingTime} · {/if}{#if readingTime}{readingTime}{/if}
+			</div>
 		{/if}
 		{#if excerpt}
 			<p class="text">{excerpt}</p>

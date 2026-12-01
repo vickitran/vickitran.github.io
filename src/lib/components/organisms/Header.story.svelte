@@ -7,11 +7,7 @@
 </script>
 
 <Hst.Story title="Organisms/Header" layout={{ type: 'single', iframe: true }}>
-	<Hst.Variant title="Transparent Background">
+	<Hst.Variant title="Default">
 		<Header />
-	</Hst.Variant>
-
-	<Hst.Variant title="With Background">
-		<Header showBackground />
 	</Hst.Variant>
 </Hst.Story>

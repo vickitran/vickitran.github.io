@@ -12,12 +12,12 @@
 	export let height = 640;
 
 	// TPL brand blue
-	const TPL_BLUE = '#0070C0';
+	const TPL_BLUE = '#1f86cc';
 	const UNIT = 1_000_000; // 1 icon = 1M visits
 
 	// Icon colour: rose for pandemic years, blue otherwise
 	function fillFor(d) {
-		return d.year > 2019 ? (d.year > 2021 ? colors.amber : colors.roseDark) : TPL_BLUE;
+		return d.year > 2019 ? (d.year > 2021 ? colors.butter : colors.coral) : TPL_BLUE;
 	}
 
 	let container;
@@ -94,9 +94,9 @@
 
 		// Legend at y:52 — matching Treemap pattern
 		const legendGroups = [
-			{ label: 'Peak years (2012–2019)', fill: '#0070C0' },
-			{ label: 'Pandemic years (2020–2021)', fill: colors.roseDark },
-			{ label: 'Post years (2022–2023)', fill: colors.amber }
+			{ label: 'Peak years (2012–2019)', fill: '#1f86cc' },
+			{ label: 'Pandemic years (2020–2021)', fill: colors.coral },
+			{ label: 'Post years (2022–2023)', fill: colors.butter }
 		];
 
 		const legendG = svg
@@ -122,9 +122,9 @@
 				.append('text')
 				.attr('x', lx + 14)
 				.attr('y', 9)
-				.style('fill', colors.warmGray)
+				.style('fill', colors.slate)
 				.style('font-family', type.sans)
-				.style('font-size', '11px')
+				.style('font-size', '13px')
 				.text(grp.label);
 		});
 
@@ -198,8 +198,8 @@
 				.attr('y', y + 4)
 				.attr('text-anchor', 'end')
 				.style('font-family', type.sans)
-				.style('font-size', '11px')
-				.style('fill', colors.warmGray)
+				.style('font-size', '13px')
+				.style('fill', colors.slate)
 				.text(`${(t / 1_000_000).toFixed(0)}M`);
 		});
 
@@ -218,7 +218,7 @@
 					.curve(d3.curveCatmullRom.alpha(0.5))
 			)
 			.attr('fill', 'none')
-			.attr('stroke', colors.sageLight)
+			.attr('stroke', colors.skyLight)
 			.attr('stroke-width', 1.5)
 			.attr('stroke-dasharray', '4,3');
 
@@ -256,8 +256,8 @@
 				.attr('y', chartH - LABEL_H + 16)
 				.attr('text-anchor', 'middle')
 				.style('font-family', type.sans)
-				.style('font-size', '10px')
-				.style('fill', colors.warmGray)
+				.style('font-size', '13px')
+				.style('fill', colors.slate)
 				.text(d.year);
 
 			// Invisible circular hit area sized to the icon (generous padding)

@@ -2,9 +2,9 @@
 slug: notes-from-ova
 title: Notes from the Open Visualisation Academy
 coverImage: ""
-excerpt: "What I'm learning about Data Viz - updated as I go"
+excerpt: What I'm learning about Data Viz - updated as I go
 date: 2026-03-02T10:15:02.320Z
-updated: 2026-04-01T10:15:02.320Z
+updated: 2026-06-17T08:29:37.330Z
 hidden: false
 tags: []
 keywords: []
@@ -21,3 +21,8 @@ Different selection states , such as hover or selected can cause specific visual
 
 ![](/images/posts/interaction_style.png)
 Section 2.3 Slides from Accessibility in Data Visualization - Frank Elavsky
+
+2. June 2026 - [The Craft of Building Stories with Data - Gurman Bhatia](https://https://openvisualizationacademy.org/courses/the-craft-of-building-stories-with-data/)
+
+ This course was example and information dense. My biggest takeaway was the narrative structures as I had little prior knowledge to that. Mostly excitedly, I'd love to apply the knowledge to some open datasets I'm currently in the process of requesting. The spilled martini glass sticks out to me the most. It starts with finding a defined narrative in the data and then giving some interaction tools so that the reader can explore the data themselves. 
+ ![](/images/posts/narrative.png)
