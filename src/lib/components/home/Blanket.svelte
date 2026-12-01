@@ -164,8 +164,8 @@
 </section>
 
 <style>
-	section { padding: clamp(64px, 7.2vw, 104px) max(12px, 4vw) 80px; }
-	.wrap { --e: 40px; display: grid; grid-template-columns: minmax(0, 1fr) clamp(270px, 27vw, 372px); gap: clamp(34px, 3.6vw, 58px); align-items: stretch; max-width: 1250px; margin: 0 auto; }
+	section { padding: clamp(56px, 6vw, 80px) max(12px, 4vw) 80px; }
+	.wrap { --e: 32px; display: grid; grid-template-columns: minmax(0, 1fr) clamp(250px, 25vw, 318px); gap: clamp(34px, 3.6vw, 58px); align-items: stretch; max-width: 1060px; margin: 0 auto; }
 
 	.quilt { position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-self: start; margin: 0 var(--e) var(--e); }
 	.cloth { position: absolute; z-index: -1; right: calc(var(--e) * -0.36); bottom: calc(var(--e) * -0.36); box-shadow: 0 12px 24px 3px rgba(40, 30, 20, 0.36), 0 3px 5px rgba(40, 30, 20, 0.3); pointer-events: none; }
@@ -185,19 +185,19 @@
 	.sq:active { transform: scale(1.09); }
 	.sq.on::after { content: 'Click or Enter to read'; position: absolute; left: 50%; bottom: -11px; transform: translate(-50%, 50%) scale(0.885); white-space: nowrap; background: #a83a4b; color: #fff; font-size: 18px; font-weight: 600; line-height: 1; padding: 10px 16px 11px; }
 
-	.side { display: flex; flex-direction: column; gap: 30px; min-width: 0; align-self: start; position: sticky; top: 24px; }
-	.label { position: relative; font-family: var(--font--label); background: #fdfcf9; color: #17191a; min-height: clamp(420px, 36vw, 520px); padding: 32px 30px 24px; box-sizing: border-box; box-shadow: 1px 1px 0 #e6e2d9, 2px 2px 0 #e0dbd1, 3px 3px 0 #d9d4c9, 4px 4px 0 #d2ccc0, 8px 14px 22px rgba(30, 20, 10, 0.22); }
+	.side { display: flex; flex-direction: column; gap: 24px; min-width: 0; align-self: start; position: sticky; top: 24px; }
+	.label { position: relative; font-family: var(--font--label); background: #fdfcf9; color: #17191a; min-height: 440px; padding: 26px 26px 22px; box-sizing: border-box; box-shadow: 1px 1px 0 #e6e2d9, 2px 2px 0 #e0dbd1, 3px 3px 0 #d9d4c9, 4px 4px 0 #d2ccc0, 8px 14px 22px rgba(30, 20, 10, 0.22); }
 	.label p { margin: 0; }
-	.label h2 { margin: 0; font-family: inherit; font-size: clamp(25px, 2.25vw, 32px); line-height: 1.16; font-weight: 700; letter-spacing: -0.012em; text-wrap: balance; }
-	.label .me h2 { font-size: clamp(27px, 2.4vw, 34px); }
+	.label h2 { margin: 0; font-family: inherit; font-size: clamp(22px, 1.9vw, 26px); line-height: 1.16; font-weight: 700; letter-spacing: -0.012em; text-wrap: balance; }
+	.label .me h2 { font-size: clamp(24px, 2vw, 28px); }
 	.label h2 em { font-weight: 600; }
 	.dt { font-weight: 400; letter-spacing: 0; white-space: nowrap; }
 	.who { font-size: 18px; font-weight: 700; line-height: 1.3; }
 	.who + h2 { padding-top: 14px; }
 	.med { font-size: 16px; line-height: 1.42; color: #4a4f52; padding-top: 14px; }
 	.txt { font-size: 18px; line-height: 1.5; padding-top: 20px; }
-	.lead { font-size: clamp(20px, 1.6vw, 23px); line-height: 1.36; font-weight: 500; padding-top: 20px; }
-	.photo { display: block; width: min(212px, 62%); height: auto; margin-top: 24px; }
+	.lead { font-size: 19px; line-height: 1.36; font-weight: 500; padding-top: 20px; }
+	.photo { display: block; width: min(178px, 62%); height: auto; margin-top: 24px; }
 	.pst { padding-bottom: 86px; }
 	.map { position: absolute; right: 30px; bottom: 26px; display: grid; grid-template-columns: repeat(3, 15px); gap: 3px; }
 	.map i, .map b { display: block; height: 15px; box-sizing: border-box; transition: opacity 0.2s; }
@@ -207,7 +207,7 @@
 	.go button { font: inherit; font-weight: 500; color: inherit; background: none; border: 0; padding: 8px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
 	.go a:focus-visible, .go button:focus-visible { outline: 3px solid #14262b; outline-offset: 4px; }
 
-	.tips { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 11px 16px; align-items: center; margin: 0; font-size: 17px; line-height: 1.25; }
+	.tips { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 14px; align-items: center; margin: 0; font-size: 16px; line-height: 1.25; }
 	.tips dt { display: flex; gap: 4px; justify-content: flex-end; }
 	.tips dd { margin: 0; }
 	.tips kbd { font: 600 15px/1 var(--font--label); min-width: 28px; box-sizing: border-box; text-align: center; padding: 7px 8px 8px; background: #fdfcf9; border-radius: 4px; box-shadow: 0 1px 0 1px #b9b2a5, 0 3px 4px rgba(30, 20, 10, 0.18); }

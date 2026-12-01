@@ -107,12 +107,12 @@
 	}
 
 	.header {
-		padding: 64px 0 40px;
+		padding: 48px 0 28px;
 
 		h1 {
 			margin: 0;
 			padding: 2px 0 8px;
-			font-size: clamp(38px, 5vw, 68px);
+			font-size: clamp(34px, 4vw, 52px);
 			line-height: 1.03;
 			letter-spacing: -0.03em;
 			text-wrap: balance;
@@ -131,8 +131,8 @@
 	}
 
 	.content {
-		font-size: 20px;
-		line-height: 1.62;
+		font-size: 18px;
+		line-height: 1.6;
 
 		// Text keeps a comfortable measure; charts and code use the full width.
 		> :global(p),

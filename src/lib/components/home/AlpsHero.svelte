@@ -5,6 +5,7 @@
 
 <section id="top">
 	<header><a href="/">Victoria Labmayr</a></header>
+	<div class="frame">
 	<h1 class="press">Servus!</h1>
 	<div class="pan">
 		<div class="scene" class:labelled={showLabels}>
@@ -24,7 +25,7 @@
 				<img src="/images/home/fish.webp" alt="" />
 			</button>
 			<div class="labels" aria-hidden={!showLabels}>
-				<div class="lab" style="left:64%;top:7.23%;width:30%;font-size:15px;font-weight:500"><strong style="display:block;font-size:20px;font-weight:600">Fish caught in five Great Lakes, 1960 to 2020</strong>Six commercial species. Each ridge has its own scale. Source: Great Lakes Fishery Commission</div>
+				<div class="lab" style="left:61%;top:4%;width:37%;font-size:15px;font-weight:500"><strong style="display:block;font-size:20px;font-weight:600">Fish caught in five Great Lakes, 1960 to 2020</strong>Six commercial species. Each ridge has its own scale. Source: Great Lakes Fishery Commission</div>
 				<div class="lab wide" style="left:1.2%;top:9.91%;font-size:16px;font-weight:600">Superior 1961<br />14.8 million lb</div>
 				<div class="lab" style="left:24.6%;top:22.23%;width:12%;text-align:right;font-size:16px;font-weight:600">Michigan 1983<br />8.2 million lb</div>
 				<div class="lab w" style="left:37.4%;top:39.64%;font-size:16px;font-weight:600">Erie 1982<br />55.4 million lb</div>
@@ -39,18 +40,20 @@
 		</div>
 	</div>
 	<p class="press shore">Toronto raised.<br />Salzburg based.</p>
+	</div>
 </section>
 
 <style>
 	section { position: relative; }
+	.frame { position: relative; container-type: inline-size; }
 	header { position: absolute; inset: 0 0 auto; z-index: 2; padding: 34px max(20px, 4vw); font-size: 18px; font-weight: 500; }
 	header a { color: inherit; text-decoration: none; }
 	header a:hover { color: #a8324a; }
 	.press { -webkit-mask: url(/images/home/grain.webp) 0 0/683px; mask: url(/images/home/grain.webp) 0 0/683px; }
-	h1 { position: absolute; z-index: 1; left: 21.5%; top: 7.6%; margin: 0; padding: 0 10px 4px 0; font-family: var(--font--default); font-weight: 600; font-size: clamp(88px, 11.6vw, 190px); line-height: 1; letter-spacing: -0.035em; }
-	.shore { position: absolute; z-index: 1; left: 6%; bottom: 3.2%; margin: 0; padding: 4px 4px 8px 0; font-size: clamp(40px, 4.6vw, 76px); line-height: 1.02; font-weight: 600; letter-spacing: -0.025em; }
+	h1 { position: absolute; z-index: 1; left: 21.5%; top: 7.6%; margin: 0; padding: 0 10px 4px 0; font-family: var(--font--default); font-weight: 600; font-size: clamp(72px, 11.6cqw, 190px); line-height: 1; letter-spacing: -0.035em; }
+	.shore { position: absolute; z-index: 1; left: 6%; bottom: 3.2%; margin: 0; padding: 4px 4px 8px 0; font-size: clamp(32px, 4.6cqw, 76px); line-height: 1.02; font-weight: 600; letter-spacing: -0.025em; }
 	.pan { overflow-x: auto; overflow-y: hidden; }
-	.scene { position: relative; min-width: 1000px; aspect-ratio: 1440/1120; }
+	.scene { position: relative; min-width: 720px; aspect-ratio: 1440/1120; }
 	.painting { position: absolute; inset: 0; mix-blend-mode: multiply; background: url(/images/home/alps-day.webp) 0 0/100% 100%; }
 	:global([data-time='dawn']) .painting { background-image: url(/images/home/alps-dawn.webp); }
 	:global([data-time='sunset']) .painting { background-image: url(/images/home/alps-sunset.webp); }
@@ -74,6 +77,13 @@
 	.labelled .lab { opacity: 1; visibility: visible; translate: 0 0; transition: opacity 0.45s, translate 0.45s; }
 	.w, :global([data-time='sunset']) .lab.s, :global([data-time='night']) .lab { color: #fff !important; text-shadow: 0 0 3px rgba(8, 22, 38, 0.9), 0 0 9px rgba(8, 22, 38, 0.75), 0 0 16px rgba(8, 22, 38, 0.5); }
 
+	/* On a wide screen the whole painting fits the window, like a picture on the paper. */
+	@media (min-width: 1000px) {
+		header, :global([data-time='night']) header { position: static; padding: 20px max(20px, 4vw) 16px; color: inherit; }
+		:global([data-time='night']) header a:hover { color: #a8324a; }
+		.frame { width: min(100% - 48px, (100svh - 70px) * 1440 / 1120); margin: 0 auto; }
+		.painting { -webkit-mask: linear-gradient(90deg, transparent, #000 0.8%, #000 99.2%, transparent), linear-gradient(transparent, #000 1%); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent, #000 0.8%, #000 99.2%, transparent) intersect, linear-gradient(transparent, #000 1%); }
+	}
 	@media (max-width: 999px) {
 		h1 { left: 20px; top: 78px; }
 		.shore { position: static; padding: 22px 20px 0; }
