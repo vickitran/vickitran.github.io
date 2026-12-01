@@ -2,7 +2,7 @@
 // So they can be added as suffixes on different pages
 // Via <svelte:head>
 
-export const siteBaseUrl = 'https://victorialabmayr.com/';
+export const siteBaseUrl = 'https://victorialabmayr.com';
 
 export const keywords = [
   'Victoria Labmayr',

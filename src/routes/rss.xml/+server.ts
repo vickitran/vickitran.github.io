@@ -31,12 +31,12 @@ const xml = (posts: BlogPost[]) => `
   <channel>
     <atom:link href="${siteBaseUrl}/rss.xml" rel="self" type="application/rss+xml" />
     <title>${title}</title>
-    <link>${siteBaseUrl}</link>
+    <link>${siteBaseUrl}/</link>
     <description>${description}</description>
     <image>
       <url>${siteBaseUrl}/favicons/favicon-32x32.png</url>
       <title>${title}</title>
-      <link>${siteBaseUrl}</link>
+      <link>${siteBaseUrl}/</link>
       <width>32</width>
       <height>32</height>
     </image>
@@ -47,14 +47,14 @@ const xml = (posts: BlogPost[]) => `
           <guid>${siteBaseUrl}/${post.slug}</guid>
           <title>${post.title}</title>
           <description>${post.excerpt}</description>
-          <link>${siteBaseUrl}/${post.slug}</link>
+          <link>${siteBaseUrl}/${post.slug}/</link>
           <pubDate>${dateformat(post.date, 'ddd, dd mmm yyyy HH:MM:ss o')}</pubDate>
           ${post.tags ? post.tags.map((tag) => `<category>${tag}</category>`).join('') : ''}
           <content:encoded><![CDATA[
             <div style="margin: 50px 0; font-style: italic;">
               If anything looks wrong, 
               <strong>
-                <a href="${siteBaseUrl}/${post.slug}">
+                <a href="${siteBaseUrl}/${post.slug}/">
                   read on the site!
                 </a>
               </strong>
