@@ -1,8 +1,8 @@
 ---
 slug: raverly-data
-title: Knitting Trends as observed from Raverly
+title: Knitting Trends as observed from Ravelry
 coverImage: ""
-excerpt: "Automating data collection of top 100 most popular patterns on Raverly. "
+excerpt: "Automating data collection of top 100 most popular patterns on Ravelry. "
 date: 2026-03-02T10:25:48.128Z
 updated: null
 hidden: false
@@ -10,13 +10,13 @@ tags: []
 keywords: []
 ---
 
-[Raverly](https://www.ravelry.com/) is one of my favorite places to spend time as a yarn enthusiast. It's a social media and e-commerce site rolled into one. The best part is the community driven project pages where others share finished object photos, notes, and yarns used.
+[Ravelry](https://www.ravelry.com/) is one of my favorite places to spend time as a yarn enthusiast. It's a social media and e-commerce site rolled into one. The best part is the community driven project pages where others share finished object photos, notes, and yarns used.
 
-Perhaps it's frequency illusion, but fibre arts appear to be everywhere nowadays. Based on a quick look on Google Trends: the Sophie Scarf (a simple cashmere scarf tie) had it's peak popularity this winter season (2025) despite the pattern being release since July 2022! 
+Perhaps it's frequency illusion, but fibre arts appear to be everywhere nowadays. Based on a quick look on Google Trends: the Sophie Scarf (a simple cashmere scarf tie) had its peak popularity this winter season (2025) despite the pattern being released since July 2022! 
 
 ![](/images/posts/sophie_gt.png)
 
-Raverly has a "Hot Right Now" section of most visited patterns in the last 24 hours. I set up an AWS lambda process to query the patterns from the API once per day. I got the idea from a blog [1] so I pass the information on too!
+Ravelry has a "Hot Right Now" section of most visited patterns in the last 24 hours. I set up an AWS lambda process to query the patterns from the API once per day. I got the idea from a blog [1] so I pass the information on too!
 
 ``` python
 import csv
@@ -275,7 +275,7 @@ The data is nicely formatted in a CSV file and emailed to me. I'll be digging in
 * How many patterns are free vs paid?
 * How long does a pattern stay popular?
 * Seasonal trends? Hats in winter, what are people making in the summer?
-* petiteknit is the Taylor Swift of knitting patterns, with 1.2M followers on Instagram and an impressiv catalogue of 50+ patterns, let's quantify that popularity!
+* petiteknit is the Taylor Swift of knitting patterns, with 1.2M followers on Instagram and an impressive catalogue of 50+ patterns, let's quantify that popularity!
 
 Thanks for being with me on this adventure!
 

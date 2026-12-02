@@ -9,6 +9,6 @@ hidden: false
 tags: []
 keywords: []
 ---
-**Seeknit Interchangable Needles**
+**Seeknit Interchangeable Needles**
 
-My first set of interchaneable needles was Seeknit Bamboo ones, as they were in stock at my Local Yarn Shop. These are buttery smooth and long lasting. Any other pair of needles I bought after has not yet compared.
+My first set of interchangeable needles was Seeknit Bamboo ones, as they were in stock at my Local Yarn Shop. These are buttery smooth and long lasting. Any other pair of needles I bought after has not yet compared.

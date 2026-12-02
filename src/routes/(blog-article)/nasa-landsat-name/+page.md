@@ -9,7 +9,7 @@ hidden: false
 tags: []
 keywords: []
 ---
-I've been really interested in GIS lately and my Xwitter feed has reflected that. I came across this little gem of a website! Write you name in Landsat. Give it a go!
+I've been really interested in GIS lately and my Xwitter feed has reflected that. I came across this little gem of a website! Write your name in Landsat. Give it a go!
 
 ![](/images/Victoria.png)
 

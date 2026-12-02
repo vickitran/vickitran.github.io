@@ -1994,9 +1994,9 @@ Resources:
 
 <Treemap
   data={treemapData}
-  title="Day 1: Part-to-whole - Yarn Weights of Top 100 Patterns on Raverly on Apr 1, 2026"
+  title="Day 1: Part-to-whole - Yarn Weights of Top 100 Patterns on Ravelry on Apr 1, 2026"
   subtitle="April Knitting means still Winter time for the Northern Hemisphere, so that's likely why Medium Weight patterns are popular."
-  source="Raverly API"
+  source="Ravelry API"
 />
 
 <PictogramSlope
@@ -2022,7 +2022,7 @@ Resources:
   data={racoonData}
   columns={['January', 'February', 'March']}
   columnLabels={['Jan 2024', 'Feb 2024', 'Mar 2024']}
-  title="Day 4: Slope - Number of Green Bins Opened by Racoons"
+  title="Day 4: Slope - Number of Green Bins Opened by Raccoons"
   subtitle="What should the reader notice?"
   source="Toronto Open Data - Raccoon Activity Index"
 />
@@ -2038,7 +2038,7 @@ Resources:
 
 
 <Pressfreedommap
-  title="Day 6:Reporters Without Borders - World Press Freedom Index 2025"
+  title="Day 6: Reporters Without Borders - World Press Freedom Index 2025"
   source="Reporters Without Borders (RSF)"
   width={960}
   height={560}
@@ -2073,9 +2073,9 @@ Resources:
   valuesKey="values"
   bandwidth={1}
   patterns={['diagonal', 'crosshatch', 'stipple']}
-  title="Day 9: Wealth - Raverly Pattern Price Distribution"
+  title="Day 9: Wealth - Ravelry Pattern Price Distribution"
   subtitle="Across 600+ patterns, Clothing Items dominate both volume and price, with Shawls and Pullovers leading at up to $15.00 USD"
-  source="Raverly API"
+  source="Ravelry API"
 />
 
 <RidgeLineDensity
@@ -2084,7 +2084,7 @@ Resources:
   valuesKey="values"
   bandwidth={0.01}
   patterns={['diagonal','crosshatch', 'stipple']}
-  title="Day 10: Pop Cultue - Taylor Swift Speechiness Score up to 2024"
+  title="Day 10: Pop Culture - Taylor Swift Speechiness Score up to 2024"
   subtitle="The 2010s were Taylor's most unpredictable decade, her lyrics swinging between whisper-soft country and rap-adjacent pop"
   source="Spotify API"
 />
@@ -2096,7 +2096,7 @@ Resources:
   valueKey="value"
   title="Day 11: Physical - Time Spent on Aerobic physical activity by European Country"
   subtitle="One third of Europeans spent at least 150 minutes per week on physical activity in 2019."
-  source="eurostat"
+  source="Eurostat"
 />
 
 <BarChart

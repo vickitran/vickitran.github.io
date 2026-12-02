@@ -10,13 +10,13 @@ tags: []
 keywords: []
 ---
 
-While I do understand the difference between AI and LLM's, for the purposes of this blog I'll use the terms interchangeably. I normally bounce from using ChaGPT's and Claude's web interface. Currently that's sonnet 4.5 (for Claude) and GPT-5.1 (for ChatGPT)
+While I do understand the difference between AI and LLMs, for the purposes of this blog I'll use the terms interchangeably. I normally bounce from using ChatGPT's and Claude's web interface. Currently that's Sonnet 4.5 (for Claude) and GPT-5.1 (for ChatGPT)
 
-I'm not sure if I find it surprisingly delightful but more continually blown away by the implicit information the LLMs gleam...
+I'm not sure if I find it surprisingly delightful but more continually blown away by the implicit information the LLMs glean...
 
 ---
 
-I'm in an ongoing journey to see how AI can enhance my technical capabilities. So far, I've been using AI for either one off tasks (Suggest vegetarian dinner ideas that can be done in 30 minutes or less) or filling in the gaps where I have limited knowledge (such as designing this website)
+I'm in an ongoing journey to see how AI can enhance my technical capabilities. So far, I've been using AI for either one-off tasks (Suggest vegetarian dinner ideas that can be done in 30 minutes or less) or filling in the gaps where I have limited knowledge (such as designing this website)
 
 I've yet to fully explore the avenues of replacing work that I already have expertise in - analytical work. Which repeatedly comes up as a topic in AI demos. Perhaps I was hiding my head in the sand choosing ignorance rather than having to start from scratch learning new tools.
 
@@ -30,7 +30,7 @@ In where I got some cool visualisations here. I know hallucinations are fairly m
 
 ![](/images/posts/charts.png)
 
-Next I'm more interested in seeing the proportion India represents of total study visas issues as there's been a lot of fear mongering about the uncontrollable flow of Indian student immigrants and the impact it's had on said immigrants.
+Next I'm more interested in seeing the proportion India represents of total study visas issued as there's been a lot of fear mongering about the uncontrollable flow of Indian student immigrants and the impact it's had on said immigrants.
 
 [Reddit: I regret moving to Canada](https://www.reddit.com/r/delhi/comments/1jds984/i_regret_moving_to_canada/?utm_source=embedv2&utm_medium=post_embed&utm_content=whitespace&embed_host_url=https://www.business-standard.com/social-viral/delhi-man-regrets-canada-move-student-struggles-immigration-truth-125032000552_1.html)
 

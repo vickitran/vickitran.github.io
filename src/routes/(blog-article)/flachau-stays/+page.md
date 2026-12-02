@@ -14,7 +14,9 @@ keywords: []
   import FlachauBuildings from '$lib/components/charts/FlachauBuildings.svelte'
 </script>
 
-The following was done exclusively with AI agents. I added a section below to summarise exactly back and forth with the agent. I'm blown away by how much is possible comparing to my work done in April. The barrier use to be making visualizations aesthetically pleasing, but now it's finding the right dataset to point too. The possibilities are really endless!
+The following was done exclusively with AI agents. I added a section below to summarise exactly back and forth with the agent. I'm blown away by how much is possible comparing to my work done in April. The barrier used to be making visualizations aesthetically pleasing, but now it's finding the right dataset to point to. The possibilities are really endless!
+
+<hr />
 
 Flachau, a ski village in Salzburg's Pongau, has about 3,160 residents and 10,276 guest beds in winter. This map takes each of the tourism board's accommodation listings and finds the building it is in, by street address or, where the address isn't mapped, by the listing's map point.
 
