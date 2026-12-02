@@ -5,7 +5,7 @@ coverImage: ""
 excerpt: Matching the tourism board's accommodation directory to every building in a ski village
 date: 2026-12-02T10:00:00.000Z
 updated: 2026-12-02T10:00:00.000Z
-hidden: true
+hidden: false
 tags: []
 keywords: []
 ---
