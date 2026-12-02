@@ -27,6 +27,18 @@ The homepage about card has a two-sentence summary, written as if someone asked
 
 The card shows only this summary and Victoria's photo. Don't add a name or tag line back.
 
+## Say how AI-assisted posts were made
+
+When an AI assistant helps make a post (research, data, charts or code), end the post with a
+collapsed `<details>` section titled "How this was made, with an AI assistant". In it:
+
+1. Name the assistant. Leave out dates and times worked.
+2. List the main steps, the data sources, and the checks run on the results.
+3. Say what went wrong or was left out: failed downloads, data gaps, claims that were cut.
+4. Credit every data source and its licence.
+
+`src/routes/(blog-article)/flachau-stays/+page.md` is the reference.
+
 ## Other things to know
 
 - Never commit or push without Victoria asking. Don't add AI attribution to commits.
