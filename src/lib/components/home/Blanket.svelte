@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Square } from '$lib/data/squares';
+	import { summary } from '$lib/data/about';
 
 	type Post = Square & { slug: string; title: string; excerpt: string; date: string; size: string };
 
@@ -121,7 +122,7 @@
 		</nav>
 
 		<aside class="side" aria-label="About the square you are on">
-			<div class="label" id="about">
+			<div class="label" class:pinned={post} id="about">
 				{#if post}
 					<div class="pst">
 						<p class="who">Victoria Labmayr</p>
@@ -135,8 +136,10 @@
 					</div>
 				{:else}
 					<div class="me">
-						<h2>Victoria Labmayr</h2>
-						<p class="lead">I make charts and sweaters. Both start with a pattern.</p>
+						<div class="summary">
+							<h2 class="from">Victoria, summarised from her blog</h2>
+							<p>{summary}</p>
+						</div>
 						<img
 							class="photo"
 							src="{IMG}/victoria.webp"
@@ -189,15 +192,15 @@
 	.label { position: relative; font-family: var(--font--label); background: #fdfcf9; color: #17191a; min-height: 400px; padding: 24px 24px 20px; box-sizing: border-box; box-shadow: 1px 1px 0 #e6e2d9, 2px 2px 0 #e0dbd1, 3px 3px 0 #d9d4c9, 4px 4px 0 #d2ccc0, 8px 14px 22px rgba(30, 20, 10, 0.22); }
 	.label p { margin: 0; }
 	.label h2 { margin: 0; font-family: inherit; font-size: 23px; line-height: 1.16; font-weight: 700; letter-spacing: -0.012em; text-wrap: balance; }
-	.label .me h2 { font-size: clamp(24px, 2vw, 28px); }
 	.label h2 em { font-weight: 600; }
 	.dt { font-weight: 400; letter-spacing: 0; white-space: nowrap; }
 	.who { font-size: 18px; font-weight: 700; line-height: 1.3; }
 	.who + h2 { padding-top: 14px; }
 	.med { font-size: 16px; line-height: 1.42; color: #4a4f52; padding-top: 14px; }
 	.txt { font-size: 18px; line-height: 1.5; padding-top: 20px; }
-	.lead { font-size: 19px; line-height: 1.36; font-weight: 500; padding-top: 20px; }
-	.photo { display: block; width: min(158px, 60%); height: auto; margin-top: 24px; }
+	.photo { display: block; width: min(150px, 58%); height: auto; margin-top: 20px; }
+	.summary { font-size: 18px; line-height: 1.45; color: #17191a; }
+	.label .summary .from { margin: 0 0 10px; font-size: 14px; font-weight: 400; font-style: italic; letter-spacing: 0; color: #5e6366; }
 	.pst { padding-bottom: 86px; }
 	.map { position: absolute; right: 30px; bottom: 26px; display: grid; grid-template-columns: repeat(3, 15px); gap: 3px; }
 	.map i, .map b { display: block; height: 15px; box-sizing: border-box; transition: opacity 0.2s; }
@@ -217,16 +220,16 @@
 		.wrap { --e: 20px; display: block; max-width: 460px; }
 		.quilt { margin: 0 auto var(--e); width: min(100% - 2 * var(--e), 360px); }
 		.side { display: contents; }
-		.label { position: sticky; bottom: 10px; z-index: 3; margin: 0 8px; min-height: 0; padding: 16px 18px; }
+		.label { position: relative; z-index: 3; margin: 0 8px; min-height: 0; padding: 16px 18px; }
 		.map, .who { display: none; }
 		.pst { padding-bottom: 0; }
 		.who + h2 { padding: 0; }
 		.label h2 { font-size: 21px; }
-		.label .me h2 { font-size: 24px; }
-		.me { display: grid; grid-template-columns: minmax(0, 1fr) 92px; column-gap: 16px; }
-		.me .lead { grid-row: 2; }
-		.photo { grid-area: 1 / 2 / 3 / 3; width: 92px; margin: 0; }
-		.lead { font-size: 19px; padding-top: 8px; }
+		.me { display: grid; grid-template-columns: minmax(0, 1fr) 92px; column-gap: 16px; align-items: start; }
+		.photo { grid-area: 1 / 2; width: 92px; margin: 0; }
+		.summary { grid-area: 1 / 1; font-size: 16.5px; }
+		/* Only a highlighted post's label follows you down the blanket. */
+		.label.pinned { position: sticky; bottom: 10px; }
 		.med { font-size: 15px; padding-top: 8px; }
 		.txt { font-size: 17px; padding-top: 8px; }
 		.go { padding-top: 6px; font-size: 17px; }

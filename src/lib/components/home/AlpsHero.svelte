@@ -35,7 +35,6 @@
 				<div class="lab w" style="right:2.6%;top:53.21%;font-size:17px;font-weight:600">Erie</div>
 				<div class="lab w" style="right:2.6%;top:67.14%;font-size:17px;font-weight:600">Ontario</div>
 				<div class="lab" style="left:0;right:0;top:75.36%;height:24px;font-size:16px;font-weight:600;color:#0d2530"><span style="position:absolute;left:1%">1960</span><span style="position:absolute;left:14.4%">1970</span><span style="position:absolute;left:31.5%">1980</span><span style="position:absolute;left:48.6%">1990</span><span style="position:absolute;left:65.8%">2000</span><span style="position:absolute;left:82.9%">2010</span><span style="position:absolute;right:1%">2020</span></div>
-				<div class="label" id="about">
 			</div>
 		</div>
 	</div>
