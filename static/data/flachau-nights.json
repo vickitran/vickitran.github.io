@@ -1,0 +1,767 @@
+{
+ "season": "Tourism year November 2024 to October 2025",
+ "towns": [
+  {
+   "name": "Abtenau",
+   "nights": 191169,
+   "winter": 12,
+   "summer": 20,
+   "perResident": 32
+  },
+  {
+   "name": "Adnet",
+   "nights": 16264,
+   "winter": 2,
+   "summer": 2,
+   "perResident": 4
+  },
+  {
+   "name": "Altenmarkt im Pongau",
+   "nights": 710114,
+   "winter": 94,
+   "summer": 57,
+   "perResident": 151
+  },
+  {
+   "name": "Annaberg-Lungötz",
+   "nights": 148396,
+   "winter": 33,
+   "summer": 33,
+   "perResident": 66
+  },
+  {
+   "name": "Anthering",
+   "nights": 22948,
+   "winter": 2,
+   "summer": 4,
+   "perResident": 6
+  },
+  {
+   "name": "Bad Gastein",
+   "nights": 1051568,
+   "winter": 141,
+   "summer": 121,
+   "perResident": 262
+  },
+  {
+   "name": "Bad Hofgastein",
+   "nights": 1172612,
+   "winter": 91,
+   "summer": 84,
+   "perResident": 175
+  },
+  {
+   "name": "Bad Vigaun",
+   "nights": 198919,
+   "winter": 45,
+   "summer": 49,
+   "perResident": 94
+  },
+  {
+   "name": "Bergheim",
+   "nights": 80402,
+   "winter": 6,
+   "summer": 8,
+   "perResident": 14
+  },
+  {
+   "name": "Berndorf, Köstendorf",
+   "nights": 2578,
+   "winter": 0,
+   "summer": 0,
+   "perResident": 0
+  },
+  {
+   "name": "Bischofshofen",
+   "nights": 77928,
+   "winter": 4,
+   "summer": 4,
+   "perResident": 8
+  },
+  {
+   "name": "Bramberg am Wildkogel",
+   "nights": 466540,
+   "winter": 62,
+   "summer": 51,
+   "perResident": 113
+  },
+  {
+   "name": "Bruck a.d. Großglocknerstr.",
+   "nights": 380646,
+   "winter": 28,
+   "summer": 49,
+   "perResident": 77
+  },
+  {
+   "name": "Dienten am Hochkönig",
+   "nights": 172262,
+   "winter": 128,
+   "summer": 110,
+   "perResident": 238
+  },
+  {
+   "name": "Dorfgastein",
+   "nights": 240361,
+   "winter": 72,
+   "summer": 66,
+   "perResident": 138
+  },
+  {
+   "name": "Eben im Pongau",
+   "nights": 132481,
+   "winter": 28,
+   "summer": 22,
+   "perResident": 50
+  },
+  {
+   "name": "Ebenau",
+   "nights": 7154,
+   "winter": 1,
+   "summer": 4,
+   "perResident": 5
+  },
+  {
+   "name": "Elixhausen",
+   "nights": 26591,
+   "winter": 3,
+   "summer": 5,
+   "perResident": 8
+  },
+  {
+   "name": "Elsbethen",
+   "nights": 20432,
+   "winter": 1,
+   "summer": 3,
+   "perResident": 4
+  },
+  {
+   "name": "Eugendorf",
+   "nights": 107482,
+   "winter": 5,
+   "summer": 10,
+   "perResident": 15
+  },
+  {
+   "name": "Faistenau",
+   "nights": 43113,
+   "winter": 3,
+   "summer": 11,
+   "perResident": 14
+  },
+  {
+   "name": "Filzmoos",
+   "nights": 367881,
+   "winter": 125,
+   "summer": 119,
+   "perResident": 244
+  },
+  {
+   "name": "Flachau",
+   "nights": 1291814,
+   "winter": 272,
+   "summer": 144,
+   "perResident": 416
+  },
+  {
+   "name": "Forstau",
+   "nights": 84880,
+   "winter": 84,
+   "summer": 67,
+   "perResident": 151
+  },
+  {
+   "name": "Fusch a.d. Großglocknerstr.",
+   "nights": 168352,
+   "winter": 104,
+   "summer": 122,
+   "perResident": 226
+  },
+  {
+   "name": "Fuschl am See",
+   "nights": 169055,
+   "winter": 20,
+   "summer": 77,
+   "perResident": 97
+  },
+  {
+   "name": "Goldegg",
+   "nights": 79530,
+   "winter": 14,
+   "summer": 15,
+   "perResident": 29
+  },
+  {
+   "name": "Golling an der Salzach",
+   "nights": 90432,
+   "winter": 6,
+   "summer": 14,
+   "perResident": 20
+  },
+  {
+   "name": "Großarl",
+   "nights": 773000,
+   "winter": 107,
+   "summer": 94,
+   "perResident": 201
+  },
+  {
+   "name": "Großgmain",
+   "nights": 88492,
+   "winter": 13,
+   "summer": 19,
+   "perResident": 32
+  },
+  {
+   "name": "Grödig",
+   "nights": 85096,
+   "winter": 4,
+   "summer": 8,
+   "perResident": 12
+  },
+  {
+   "name": "Göriach",
+   "nights": 19824,
+   "winter": 28,
+   "summer": 30,
+   "perResident": 58
+  },
+  {
+   "name": "Hallein",
+   "nights": 108785,
+   "winter": 2,
+   "summer": 3,
+   "perResident": 5
+  },
+  {
+   "name": "Hallwang",
+   "nights": 19028,
+   "winter": 2,
+   "summer": 2,
+   "perResident": 4
+  },
+  {
+   "name": "Henndorf am Wallersee",
+   "nights": 18680,
+   "winter": 0,
+   "summer": 3,
+   "perResident": 3
+  },
+  {
+   "name": "Hintersee",
+   "nights": 25612,
+   "winter": 14,
+   "summer": 40,
+   "perResident": 54
+  },
+  {
+   "name": "Hof bei Salzburg",
+   "nights": 104490,
+   "winter": 11,
+   "summer": 18,
+   "perResident": 29
+  },
+  {
+   "name": "Hollersbach im Pinzgau",
+   "nights": 118067,
+   "winter": 45,
+   "summer": 51,
+   "perResident": 96
+  },
+  {
+   "name": "Hüttau",
+   "nights": 67420,
+   "winter": 24,
+   "summer": 22,
+   "perResident": 46
+  },
+  {
+   "name": "Hüttschlag",
+   "nights": 49435,
+   "winter": 26,
+   "summer": 30,
+   "perResident": 56
+  },
+  {
+   "name": "Kaprun",
+   "nights": 1174471,
+   "winter": 203,
+   "summer": 169,
+   "perResident": 372
+  },
+  {
+   "name": "Kleinarl",
+   "nights": 323361,
+   "winter": 222,
+   "summer": 167,
+   "perResident": 389
+  },
+  {
+   "name": "Koppl",
+   "nights": 46178,
+   "winter": 2,
+   "summer": 11,
+   "perResident": 13
+  },
+  {
+   "name": "Krimml",
+   "nights": 456544,
+   "winter": 350,
+   "summer": 207,
+   "perResident": 557
+  },
+  {
+   "name": "Krispl",
+   "nights": 11808,
+   "winter": 4,
+   "summer": 10,
+   "perResident": 14
+  },
+  {
+   "name": "Kuchl",
+   "nights": 35846,
+   "winter": 1,
+   "summer": 3,
+   "perResident": 4
+  },
+  {
+   "name": "Lend",
+   "nights": 42770,
+   "winter": 15,
+   "summer": 18,
+   "perResident": 33
+  },
+  {
+   "name": "Leogang",
+   "nights": 787040,
+   "winter": 105,
+   "summer": 115,
+   "perResident": 220
+  },
+  {
+   "name": "Lessach",
+   "nights": 7624,
+   "winter": 7,
+   "summer": 7,
+   "perResident": 14
+  },
+  {
+   "name": "Lofer",
+   "nights": 250716,
+   "winter": 61,
+   "summer": 57,
+   "perResident": 118
+  },
+  {
+   "name": "Maishofen",
+   "nights": 250392,
+   "winter": 33,
+   "summer": 36,
+   "perResident": 69
+  },
+  {
+   "name": "Maria Alm am St. Meer",
+   "nights": 874157,
+   "winter": 183,
+   "summer": 203,
+   "perResident": 386
+  },
+  {
+   "name": "Mariapfarr",
+   "nights": 197520,
+   "winter": 44,
+   "summer": 35,
+   "perResident": 79
+  },
+  {
+   "name": "Mattsee",
+   "nights": 61619,
+   "winter": 2,
+   "summer": 15,
+   "perResident": 17
+  },
+  {
+   "name": "Mauterndorf",
+   "nights": 259318,
+   "winter": 97,
+   "summer": 66,
+   "perResident": 163
+  },
+  {
+   "name": "Mittersill",
+   "nights": 302495,
+   "winter": 26,
+   "summer": 27,
+   "perResident": 53
+  },
+  {
+   "name": "Muhr",
+   "nights": 10656,
+   "winter": 8,
+   "summer": 14,
+   "perResident": 22
+  },
+  {
+   "name": "Mühlbach am Hochkönig",
+   "nights": 320381,
+   "winter": 110,
+   "summer": 119,
+   "perResident": 229
+  },
+  {
+   "name": "Neukirchen am Großven.",
+   "nights": 624957,
+   "winter": 134,
+   "summer": 99,
+   "perResident": 233
+  },
+  {
+   "name": "Neumarkt am Wallersee",
+   "nights": 17151,
+   "winter": 1,
+   "summer": 2,
+   "perResident": 3
+  },
+  {
+   "name": "Niedernsill",
+   "nights": 113841,
+   "winter": 18,
+   "summer": 22,
+   "perResident": 40
+  },
+  {
+   "name": "Oberalm",
+   "nights": 2177,
+   "winter": 0,
+   "summer": 0,
+   "perResident": 0
+  },
+  {
+   "name": "Oberndorf bei Salzburg",
+   "nights": 12905,
+   "winter": 1,
+   "summer": 1,
+   "perResident": 2
+  },
+  {
+   "name": "Obertrum am See",
+   "nights": 16986,
+   "winter": 0,
+   "summer": 3,
+   "perResident": 3
+  },
+  {
+   "name": "Pfarrwerfen",
+   "nights": 48245,
+   "winter": 7,
+   "summer": 11,
+   "perResident": 18
+  },
+  {
+   "name": "Piesendorf",
+   "nights": 292716,
+   "winter": 42,
+   "summer": 34,
+   "perResident": 76
+  },
+  {
+   "name": "Puch bei Hallein",
+   "nights": 62149,
+   "winter": 4,
+   "summer": 8,
+   "perResident": 12
+  },
+  {
+   "name": "Radstadt",
+   "nights": 461005,
+   "winter": 50,
+   "summer": 41,
+   "perResident": 91
+  },
+  {
+   "name": "Ramingstein",
+   "nights": 19479,
+   "winter": 6,
+   "summer": 13,
+   "perResident": 19
+  },
+  {
+   "name": "Rauris",
+   "nights": 400072,
+   "winter": 60,
+   "summer": 69,
+   "perResident": 129
+  },
+  {
+   "name": "Rußbach am Paß Gschütt",
+   "nights": 66178,
+   "winter": 41,
+   "summer": 44,
+   "perResident": 85
+  },
+  {
+   "name": "Saalbach-Hinterglemm",
+   "nights": 2285928,
+   "winter": 477,
+   "summer": 316,
+   "perResident": 793
+  },
+  {
+   "name": "Saalfelden am St. Meer",
+   "nights": 230278,
+   "winter": 6,
+   "summer": 7,
+   "perResident": 13
+  },
+  {
+   "name": "Salzburg (Stadt)",
+   "nights": 3246307,
+   "winter": 8,
+   "summer": 13,
+   "perResident": 21
+  },
+  {
+   "name": "Scheffau am Tennengebirge",
+   "nights": 10184,
+   "winter": 2,
+   "summer": 5,
+   "perResident": 7
+  },
+  {
+   "name": "Schwarzach im Pongau",
+   "nights": 7285,
+   "winter": 1,
+   "summer": 1,
+   "perResident": 2
+  },
+  {
+   "name": "Seeham",
+   "nights": 34306,
+   "winter": 4,
+   "summer": 13,
+   "perResident": 17
+  },
+  {
+   "name": "Seekirchen am Wallersee",
+   "nights": 36732,
+   "winter": 1,
+   "summer": 2,
+   "perResident": 3
+  },
+  {
+   "name": "St. Andrä im Lungau",
+   "nights": 21750,
+   "winter": 13,
+   "summer": 15,
+   "perResident": 28
+  },
+  {
+   "name": "St. Gilgen",
+   "nights": 398856,
+   "winter": 14,
+   "summer": 85,
+   "perResident": 99
+  },
+  {
+   "name": "St. Johann im Pongau",
+   "nights": 565737,
+   "winter": 24,
+   "summer": 24,
+   "perResident": 48
+  },
+  {
+   "name": "St. Koloman",
+   "nights": 29492,
+   "winter": 6,
+   "summer": 11,
+   "perResident": 17
+  },
+  {
+   "name": "St. Margarethen im Lungau",
+   "nights": 97255,
+   "winter": 72,
+   "summer": 53,
+   "perResident": 125
+  },
+  {
+   "name": "St. Martin am Tennengeb.",
+   "nights": 117395,
+   "winter": 30,
+   "summer": 36,
+   "perResident": 66
+  },
+  {
+   "name": "St. Martin bei Lofer",
+   "nights": 251446,
+   "winter": 56,
+   "summer": 150,
+   "perResident": 206
+  },
+  {
+   "name": "St. Michael im Lungau",
+   "nights": 373787,
+   "winter": 64,
+   "summer": 42,
+   "perResident": 106
+  },
+  {
+   "name": "St. Veit im Pongau",
+   "nights": 74587,
+   "winter": 9,
+   "summer": 10,
+   "perResident": 19
+  },
+  {
+   "name": "Straßwalchen",
+   "nights": 16724,
+   "winter": 1,
+   "summer": 1,
+   "perResident": 2
+  },
+  {
+   "name": "Strobl",
+   "nights": 176798,
+   "winter": 12,
+   "summer": 35,
+   "perResident": 47
+  },
+  {
+   "name": "Stuhlfelden",
+   "nights": 41500,
+   "winter": 15,
+   "summer": 12,
+   "perResident": 27
+  },
+  {
+   "name": "Tamsweg",
+   "nights": 61191,
+   "winter": 5,
+   "summer": 6,
+   "perResident": 11
+  },
+  {
+   "name": "Taxenbach",
+   "nights": 47869,
+   "winter": 6,
+   "summer": 11,
+   "perResident": 17
+  },
+  {
+   "name": "Thomatal",
+   "nights": 21106,
+   "winter": 50,
+   "summer": 14,
+   "perResident": 64
+  },
+  {
+   "name": "Tweng",
+   "nights": 413981,
+   "winter": 1598,
+   "summer": 85,
+   "perResident": 1683
+  },
+  {
+   "name": "Unken",
+   "nights": 138319,
+   "winter": 28,
+   "summer": 40,
+   "perResident": 68
+  },
+  {
+   "name": "Unternberg",
+   "nights": 4874,
+   "winter": 3,
+   "summer": 2,
+   "perResident": 5
+  },
+  {
+   "name": "Untertauern",
+   "nights": 690182,
+   "winter": 1347,
+   "summer": 187,
+   "perResident": 1534
+  },
+  {
+   "name": "Uttendorf",
+   "nights": 166531,
+   "winter": 30,
+   "summer": 25,
+   "perResident": 55
+  },
+  {
+   "name": "Viehhofen",
+   "nights": 213151,
+   "winter": 205,
+   "summer": 151,
+   "perResident": 356
+  },
+  {
+   "name": "Wagrain",
+   "nights": 1043961,
+   "winter": 191,
+   "summer": 138,
+   "perResident": 329
+  },
+  {
+   "name": "Wald im Pinzgau",
+   "nights": 457913,
+   "winter": 278,
+   "summer": 126,
+   "perResident": 404
+  },
+  {
+   "name": "Wals-Siezenheim",
+   "nights": 311088,
+   "winter": 9,
+   "summer": 13,
+   "perResident": 22
+  },
+  {
+   "name": "Weißbach bei Lofer",
+   "nights": 22941,
+   "winter": 13,
+   "summer": 42,
+   "perResident": 55
+  },
+  {
+   "name": "Weißpriach",
+   "nights": 43663,
+   "winter": 93,
+   "summer": 54,
+   "perResident": 147
+  },
+  {
+   "name": "Werfen",
+   "nights": 26529,
+   "winter": 3,
+   "summer": 5,
+   "perResident": 8
+  },
+  {
+   "name": "Werfenweng",
+   "nights": 264641,
+   "winter": 112,
+   "summer": 128,
+   "perResident": 240
+  },
+  {
+   "name": "Zederhaus",
+   "nights": 47526,
+   "winter": 16,
+   "summer": 24,
+   "perResident": 40
+  },
+  {
+   "name": "Zell am See",
+   "nights": 1750724,
+   "winter": 79,
+   "summer": 92,
+   "perResident": 171
+  }
+ ],
+ "notInTable": [
+  "Anif",
+  "Lamprechtshausen",
+  "Plainfeld, St. Georgen",
+  "Thalgau"
+ ]
+}

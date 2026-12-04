@@ -58,7 +58,15 @@ const FOOT_CROP = 26;
 
 export function addFurniture(
 	svg,
-	{ width = 800, height = 500, title = '', subtitle = '', source = '' } = {}
+	{
+		width = 800,
+		height = 500,
+		title = '',
+		subtitle = '',
+		source = '',
+		// Footer words, for charts shown in another language.
+		labels = { source: furniture.footnote.prefix, chart: 'Chart: ' }
+	} = {}
 ) {
 	const scroll = svg.node().parentNode;
 	const container = scroll.parentNode;
@@ -69,7 +77,9 @@ export function addFurniture(
 	if (title) head.append('p').attr('class', 'vl-title').text(day ? day[3] : title);
 	if (subtitle) head.append('p').attr('class', 'vl-deck').text(subtitle);
 
-	const foot = source ? `${furniture.footnote.prefix}${source.replace(/\.$/, '')}. Chart: ` : 'Chart: ';
+	const foot = source
+		? `${labels.source}${source.replace(/\.$/, '')}. ${labels.chart}`
+		: labels.chart;
 	d3.select(container)
 		.append('p')
 		.attr('class', 'vl-foot')
@@ -157,7 +167,9 @@ export function createDataBox(
 		width = 800,
 		fields = [],
 		y = 72,
-		prompt = 'Tap a data point to explore'
+		prompt = 'Tap a data point to explore',
+		// The clear button's words, for charts shown in another language.
+		clear = { text: 'clear ✕', ariaLabel: 'Clear selection', width: 54 }
 	} = {}
 ) {
 	const L = spacing.marginDefault.left;
@@ -246,7 +258,7 @@ export function createDataBox(
 	}
 
 	// Clear button
-	const BTN_W = 54;
+	const BTN_W = clear.width;
 	const BTN_H = 18;
 	const BTN_X = width - spacing.marginDefault.right - BTN_W;
 	const BTN_Y = y + (BOX_H - BTN_H) / 2;
@@ -259,7 +271,7 @@ export function createDataBox(
 		.style('pointer-events', 'none')
 		.attr('role', 'button')
 		.attr('tabindex', 0)
-		.attr('aria-label', 'Clear selection');
+		.attr('aria-label', clear.ariaLabel);
 
 	btnG
 		.append('rect')
@@ -279,7 +291,7 @@ export function createDataBox(
 		.style('font-family', type.sans)
 		.style('font-size', '14px')
 		.style('fill', colors.slate)
-		.text('clear ✕');
+		.text(clear.text);
 
 	return {
 		show(values, color) {
