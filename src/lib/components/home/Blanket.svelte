@@ -7,7 +7,7 @@
 	export let posts: Post[];
 	export let hook: string;
 
-	const COLS = 3;
+	const COLS = 5;
 	const IMG = '/images/home';
 
 	let active = -1; // -1: nothing highlighted, the label is about me
@@ -75,7 +75,7 @@
 </script>
 
 <section id="writing">
-	<div class="wrap">
+	<div class="wrap" style="--rows: {rows}; --cols: {COLS}">
 		<!-- svelte-ignore a11y-no-noninteractive-element-interactions -->
 		<nav
 			class="quilt"
@@ -123,6 +123,21 @@
 
 		<aside class="side" aria-label="About the square you are on">
 			<div class="label" class:pinned={post} id="about">
+				<!-- About me stays in the page while a post is shown (hidden by CSS), so under the banner the label keeps a steady height.
+				     The photo comes first so the summary can wrap around it there; elsewhere CSS puts it back below. -->
+				<div class="me" aria-hidden={post ? 'true' : undefined}>
+					<img
+						class="photo"
+						src="{IMG}/victoria.webp"
+						width="480"
+						height="649"
+						alt="Victoria knitting in the mountains, with a baby in a carrier."
+					/>
+					<div class="summary">
+						<h2 class="from">Victoria, summarised from her blog</h2>
+						<p>{summary}</p>
+					</div>
+				</div>
 				{#if post}
 					<div class="pst">
 						<p class="who">Victoria Labmayr</p>
@@ -134,20 +149,6 @@
 							<button type="button" on:click={clear}>About me</button>
 						</div>
 					</div>
-				{:else}
-					<div class="me">
-						<div class="summary">
-							<h2 class="from">Victoria, summarised from her blog</h2>
-							<p>{summary}</p>
-						</div>
-						<img
-							class="photo"
-							src="{IMG}/victoria.webp"
-							width="480"
-							height="649"
-							alt="Victoria knitting in the mountains, with a baby in a carrier."
-						/>
-					</div>
 				{/if}
 				<div class="map" aria-hidden="true">
 					{#each open as _}<b />{/each}
@@ -155,11 +156,11 @@
 				</div>
 			</div>
 			<dl class="tips">
-				<dt><kbd>hover</kbd></dt><dd>See what a square is</dd>
-				<dt><kbd>click</kbd></dt><dd>Read it</dd>
-				<dt><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd></dt><dd>Move around the blanket</dd>
-				<dt><kbd>Enter</kbd></dt><dd>Read it</dd>
-				<dt><kbd>Esc</kbd></dt><dd>Back to about me</dd>
+				<div><dt><kbd>hover</kbd></dt><dd>See what a square is</dd></div>
+				<div><dt><kbd>click</kbd></dt><dd>Read it</dd></div>
+				<div><dt><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd></dt><dd>Move around the blanket</dd></div>
+				<div><dt><kbd>Enter</kbd></dt><dd>Read it</dd></div>
+				<div><dt><kbd>Esc</kbd></dt><dd>Back to about me</dd></div>
 			</dl>
 			<p class="tap">Tap a square to see what it is. Tap it again to read it.</p>
 		</aside>
@@ -170,7 +171,7 @@
 	section { padding: clamp(56px, 6vw, 80px) max(12px, 4vw) 80px; }
 	.wrap { --e: 26px; display: grid; grid-template-columns: minmax(0, 1fr) clamp(240px, 24vw, 290px); gap: clamp(34px, 3.6vw, 58px); align-items: stretch; max-width: 880px; margin: 0 auto; }
 
-	.quilt { position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-self: start; margin: 0 var(--e) var(--e); }
+	.quilt { position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); align-self: start; margin: 0 var(--e) var(--e); }
 	.cloth { position: absolute; z-index: -1; right: calc(var(--e) * -0.36); bottom: calc(var(--e) * -0.36); box-shadow: 0 12px 24px 3px rgba(40, 30, 20, 0.36), 0 3px 5px rgba(40, 30, 20, 0.3); pointer-events: none; }
 	.edge { --w: calc(var(--e) * 1.8); position: absolute; z-index: 1; border: 0 solid transparent; pointer-events: none; }
 	.edge.full { left: calc(var(--e) * -1); right: calc(var(--e) * -1); bottom: calc(var(--e) * -1); border-width: 0 var(--w) var(--w); border-image: url(/images/home/edge.webp) 144 / 0 var(--w) var(--w) round; }
@@ -198,11 +199,13 @@
 	.who + h2 { padding-top: 14px; }
 	.med { font-size: 16px; line-height: 1.42; color: #4a4f52; padding-top: 14px; }
 	.txt { font-size: 18px; line-height: 1.5; padding-top: 20px; }
+	.me { display: flex; flex-direction: column-reverse; align-items: flex-start; }
+	.pinned .me { display: none; }
 	.photo { display: block; width: min(150px, 58%); height: auto; margin-top: 20px; }
 	.summary { font-size: 18px; line-height: 1.45; color: #17191a; }
 	.label .summary .from { margin: 0 0 10px; font-size: 14px; font-weight: 400; font-style: italic; letter-spacing: 0; color: #5e6366; }
 	.pst { padding-bottom: 86px; }
-	.map { position: absolute; right: 30px; bottom: 26px; display: grid; grid-template-columns: repeat(3, 15px); gap: 3px; }
+	.map { position: absolute; right: 30px; bottom: 26px; display: grid; grid-template-columns: repeat(var(--cols), 15px); gap: 3px; }
 	.map i, .map b { display: block; height: 15px; box-sizing: border-box; transition: opacity 0.2s; }
 	.map b { border: 1.5px dashed #a9a295; }
 	.go { display: none; gap: 22px; align-items: center; padding-top: 20px; font-size: 18px; font-weight: 700; }
@@ -211,14 +214,15 @@
 	.go a:focus-visible, .go button:focus-visible { outline: 3px solid #14262b; outline-offset: 4px; }
 
 	.tips { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 14px; align-items: center; margin: 0; font-size: 16px; line-height: 1.25; }
+	.tips div { display: contents; }
 	.tips dt { display: flex; gap: 4px; justify-content: flex-end; }
 	.tips dd { margin: 0; }
 	.tips kbd { font: 600 15px/1 var(--font--label); min-width: 28px; box-sizing: border-box; text-align: center; padding: 7px 8px 8px; background: #fdfcf9; border-radius: 4px; box-shadow: 0 1px 0 1px #b9b2a5, 0 3px 4px rgba(30, 20, 10, 0.18); }
 	.tap { display: none; font-size: 18px; line-height: 1.4; margin: 0; }
 
 	@media (max-width: 860px) {
-		.wrap { --e: 20px; display: block; max-width: 460px; }
-		.quilt { margin: 0 auto var(--e); width: min(100% - 2 * var(--e), 360px); }
+		.wrap { --e: 20px; display: block; max-width: 560px; }
+		.quilt { margin: 0 auto var(--e); width: calc(100% - 2 * var(--e)); }
 		.side { display: contents; }
 		.label { position: relative; z-index: 3; margin: 0 8px; min-height: 0; padding: 16px 18px; }
 		.map, .who { display: none; }
@@ -236,6 +240,37 @@
 		.tips, .tap { margin: 22px 8px 0; }
 		.sq.on::after { font-size: 13px; padding: 6px 9px 7px; bottom: -8px; }
 		.sq.on { box-shadow: 0 0 0 3px #fdfcf9, 0 0 0 7px #a83a4b, 0 12px 18px 3px rgba(30, 20, 10, 0.5); }
+	}
+	/* Under the painting banner on one screen: each square shrinks so the whole blanket fits what is left of the screen's height. */
+	@media (min-width: 861px) and (min-height: 600px) {
+		section { --pad: clamp(26px, 4svh, 48px); --px: max(20px, 4vw); padding: var(--pad) var(--px); flex: 1 0 auto; display: flex; align-items: center; justify-content: center; }
+		.wrap {
+			--l: clamp(300px, 26vw, 380px);
+			--g: clamp(30px, 3.4vw, 58px);
+			--t: 110px; /* the row of tips under the blanket */
+			--s: min(calc((100svh - var(--strip) - 2 * var(--pad) - 1.5 * var(--e) - var(--t)) / var(--rows)), calc((100vw - 2 * var(--px) - var(--l) - var(--g) - 2 * var(--e)) / var(--cols)), 230px);
+			grid-template-columns: calc(var(--cols) * var(--s) + 2 * var(--e)) var(--l);
+			grid-template-rows: auto 1fr;
+			justify-content: center;
+			align-items: start;
+			row-gap: 0;
+			max-width: none;
+		}
+		/* Blanket and label are centred in the space under the banner, the label level with the blanket's top.
+		   The tips sit in a row under the blanket, where the short wide blanket leaves room. */
+		.side { display: contents; }
+		.label { grid-area: 1 / 2 / span 2; min-height: 0; }
+		.tips, .tap { grid-area: 2 / 1; margin: 8px var(--e) 0; }
+		.tips { display: flex; flex-wrap: wrap; gap: 10px 28px; }
+		.tips div { display: flex; gap: 10px; align-items: center; }
+		.me { display: flow-root; }
+		.photo { float: right; width: 104px; margin: 2px 0 8px 16px; }
+		/* About me and the post share one cell, so the label is as tall as the taller of the two and the centred blanket does not jump. */
+		.label { display: grid; }
+		.me, .pst { grid-area: 1 / 1; }
+		.pinned .me { display: flow-root; visibility: hidden; }
+		.pst { padding-bottom: 0; }
+		.map { grid-area: 2 / 1; position: static; justify-content: end; margin-top: 14px; }
 	}
 	@media (hover: none) {
 		.tips { display: none; }
