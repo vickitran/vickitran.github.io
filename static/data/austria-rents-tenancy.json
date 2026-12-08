@@ -1,0 +1,780 @@
+{
+	"unit": "Euro per m² per month, running costs included, without heating, hot water or parking",
+	"all": "Every main rental flat (Hauptmietwohnung) with a net rent above zero: council, cooperative and private",
+	"private": "Private tenancies only ('andere Hauptmiete'): main rental flats that are neither council (Gemeindewohnung) nor cooperative (Genossenschaftswohnung)",
+	"privateShare": "Private tenancies as a percentage of all main rental flats in the state",
+	"source": "Statistik Austria, Wohnungserhebung im Mikrozensus, yearly averages 2014–2025 (Tabellenband Wohnen), as republished by Landesstatistik Steiermark: Mietkosten nach Rechtsverhältnis 2014–2025",
+	"notes": "Sample survey without published confidence intervals; Statistik Austria brackets very uncertain values and none of these is bracketed. New weighting from 2014; series break in 2021 because the survey changed. Burgenland has the smallest private sample (about 6,000–9,000 flats).",
+	"states": [
+		{
+			"name": "Burgenland",
+			"years": [
+				{
+					"year": 2014,
+					"all": 5.1,
+					"private": 5.8,
+					"privateShare": 20.4
+				},
+				{
+					"year": 2015,
+					"all": 5.4,
+					"private": 6.0,
+					"privateShare": 24.2
+				},
+				{
+					"year": 2016,
+					"all": 5.5,
+					"private": 6.0,
+					"privateShare": 26.6
+				},
+				{
+					"year": 2017,
+					"all": 5.8,
+					"private": 6.3,
+					"privateShare": 28.2
+				},
+				{
+					"year": 2018,
+					"all": 5.9,
+					"private": 6.4,
+					"privateShare": 29.5
+				},
+				{
+					"year": 2019,
+					"all": 6.0,
+					"private": 6.0,
+					"privateShare": 27.2
+				},
+				{
+					"year": 2020,
+					"all": 6.4,
+					"private": 7.0,
+					"privateShare": 23.7
+				},
+				{
+					"year": 2021,
+					"all": 6.3,
+					"private": 6.7,
+					"privateShare": 25.5
+				},
+				{
+					"year": 2022,
+					"all": 6.7,
+					"private": 7.2,
+					"privateShare": 24.8
+				},
+				{
+					"year": 2023,
+					"all": 7.2,
+					"private": 7.6,
+					"privateShare": 28.4
+				},
+				{
+					"year": 2024,
+					"all": 7.4,
+					"private": 8.4,
+					"privateShare": 25.8
+				},
+				{
+					"year": 2025,
+					"all": 7.7,
+					"private": 8.3,
+					"privateShare": 27.3
+				}
+			]
+		},
+		{
+			"name": "Kärnten",
+			"years": [
+				{
+					"year": 2014,
+					"all": 5.6,
+					"private": 6.6,
+					"privateShare": 31.9
+				},
+				{
+					"year": 2015,
+					"all": 5.7,
+					"private": 6.8,
+					"privateShare": 29.9
+				},
+				{
+					"year": 2016,
+					"all": 5.9,
+					"private": 6.9,
+					"privateShare": 32.9
+				},
+				{
+					"year": 2017,
+					"all": 6.0,
+					"private": 6.9,
+					"privateShare": 32.8
+				},
+				{
+					"year": 2018,
+					"all": 6.2,
+					"private": 7.2,
+					"privateShare": 32.7
+				},
+				{
+					"year": 2019,
+					"all": 6.3,
+					"private": 7.3,
+					"privateShare": 34.2
+				},
+				{
+					"year": 2020,
+					"all": 6.5,
+					"private": 7.5,
+					"privateShare": 33.6
+				},
+				{
+					"year": 2021,
+					"all": 6.4,
+					"private": 7.5,
+					"privateShare": 33.4
+				},
+				{
+					"year": 2022,
+					"all": 6.8,
+					"private": 8.0,
+					"privateShare": 34.6
+				},
+				{
+					"year": 2023,
+					"all": 7.3,
+					"private": 8.7,
+					"privateShare": 38.2
+				},
+				{
+					"year": 2024,
+					"all": 7.7,
+					"private": 9.2,
+					"privateShare": 35.4
+				},
+				{
+					"year": 2025,
+					"all": 8.1,
+					"private": 9.9,
+					"privateShare": 35.6
+				}
+			]
+		},
+		{
+			"name": "Niederösterreich",
+			"years": [
+				{
+					"year": 2014,
+					"all": 6.2,
+					"private": 6.8,
+					"privateShare": 30.6
+				},
+				{
+					"year": 2015,
+					"all": 6.3,
+					"private": 6.9,
+					"privateShare": 30.6
+				},
+				{
+					"year": 2016,
+					"all": 6.5,
+					"private": 7.3,
+					"privateShare": 33.2
+				},
+				{
+					"year": 2017,
+					"all": 6.8,
+					"private": 7.6,
+					"privateShare": 35.8
+				},
+				{
+					"year": 2018,
+					"all": 6.9,
+					"private": 7.6,
+					"privateShare": 35.0
+				},
+				{
+					"year": 2019,
+					"all": 7.1,
+					"private": 7.6,
+					"privateShare": 33.6
+				},
+				{
+					"year": 2020,
+					"all": 7.4,
+					"private": 8.3,
+					"privateShare": 34.3
+				},
+				{
+					"year": 2021,
+					"all": 7.4,
+					"private": 8.4,
+					"privateShare": 37.9
+				},
+				{
+					"year": 2022,
+					"all": 7.7,
+					"private": 8.6,
+					"privateShare": 34.7
+				},
+				{
+					"year": 2023,
+					"all": 8.4,
+					"private": 9.4,
+					"privateShare": 36.0
+				},
+				{
+					"year": 2024,
+					"all": 9.0,
+					"private": 10.1,
+					"privateShare": 34.3
+				},
+				{
+					"year": 2025,
+					"all": 9.2,
+					"private": 10.3,
+					"privateShare": 35.2
+				}
+			]
+		},
+		{
+			"name": "Oberösterreich",
+			"years": [
+				{
+					"year": 2014,
+					"all": 6.5,
+					"private": 7.1,
+					"privateShare": 30.3
+				},
+				{
+					"year": 2015,
+					"all": 6.7,
+					"private": 7.1,
+					"privateShare": 31.3
+				},
+				{
+					"year": 2016,
+					"all": 6.9,
+					"private": 7.3,
+					"privateShare": 30.6
+				},
+				{
+					"year": 2017,
+					"all": 7.1,
+					"private": 7.5,
+					"privateShare": 33.4
+				},
+				{
+					"year": 2018,
+					"all": 7.4,
+					"private": 8.0,
+					"privateShare": 32.7
+				},
+				{
+					"year": 2019,
+					"all": 7.5,
+					"private": 8.0,
+					"privateShare": 34.4
+				},
+				{
+					"year": 2020,
+					"all": 7.7,
+					"private": 8.2,
+					"privateShare": 36.9
+				},
+				{
+					"year": 2021,
+					"all": 7.7,
+					"private": 8.2,
+					"privateShare": 38.2
+				},
+				{
+					"year": 2022,
+					"all": 8.1,
+					"private": 8.8,
+					"privateShare": 37.7
+				},
+				{
+					"year": 2023,
+					"all": 8.6,
+					"private": 9.6,
+					"privateShare": 36.2
+				},
+				{
+					"year": 2024,
+					"all": 8.9,
+					"private": 9.8,
+					"privateShare": 38.2
+				},
+				{
+					"year": 2025,
+					"all": 9.3,
+					"private": 10.3,
+					"privateShare": 38.3
+				}
+			]
+		},
+		{
+			"name": "Salzburg",
+			"years": [
+				{
+					"year": 2014,
+					"all": 8.4,
+					"private": 9.3,
+					"privateShare": 53.5
+				},
+				{
+					"year": 2015,
+					"all": 8.7,
+					"private": 9.6,
+					"privateShare": 55.9
+				},
+				{
+					"year": 2016,
+					"all": 9.0,
+					"private": 10.2,
+					"privateShare": 53.0
+				},
+				{
+					"year": 2017,
+					"all": 9.2,
+					"private": 10.4,
+					"privateShare": 49.8
+				},
+				{
+					"year": 2018,
+					"all": 9.2,
+					"private": 10.3,
+					"privateShare": 50.8
+				},
+				{
+					"year": 2019,
+					"all": 9.5,
+					"private": 10.8,
+					"privateShare": 50.7
+				},
+				{
+					"year": 2020,
+					"all": 9.9,
+					"private": 11.2,
+					"privateShare": 53.8
+				},
+				{
+					"year": 2021,
+					"all": 10.1,
+					"private": 11.3,
+					"privateShare": 55.7
+				},
+				{
+					"year": 2022,
+					"all": 10.4,
+					"private": 11.6,
+					"privateShare": 54.4
+				},
+				{
+					"year": 2023,
+					"all": 11.3,
+					"private": 12.8,
+					"privateShare": 56.9
+				},
+				{
+					"year": 2024,
+					"all": 11.9,
+					"private": 13.6,
+					"privateShare": 57.1
+				},
+				{
+					"year": 2025,
+					"all": 12.2,
+					"private": 13.9,
+					"privateShare": 56.2
+				}
+			]
+		},
+		{
+			"name": "Steiermark",
+			"years": [
+				{
+					"year": 2014,
+					"all": 6.6,
+					"private": 7.6,
+					"privateShare": 48.5
+				},
+				{
+					"year": 2015,
+					"all": 6.7,
+					"private": 7.7,
+					"privateShare": 48.0
+				},
+				{
+					"year": 2016,
+					"all": 6.9,
+					"private": 7.9,
+					"privateShare": 49.7
+				},
+				{
+					"year": 2017,
+					"all": 7.2,
+					"private": 8.0,
+					"privateShare": 50.4
+				},
+				{
+					"year": 2018,
+					"all": 7.4,
+					"private": 8.5,
+					"privateShare": 51.1
+				},
+				{
+					"year": 2019,
+					"all": 7.6,
+					"private": 8.5,
+					"privateShare": 55.4
+				},
+				{
+					"year": 2020,
+					"all": 7.8,
+					"private": 8.7,
+					"privateShare": 53.5
+				},
+				{
+					"year": 2021,
+					"all": 7.9,
+					"private": 8.9,
+					"privateShare": 51.9
+				},
+				{
+					"year": 2022,
+					"all": 8.3,
+					"private": 9.4,
+					"privateShare": 51.4
+				},
+				{
+					"year": 2023,
+					"all": 8.9,
+					"private": 10.2,
+					"privateShare": 51.1
+				},
+				{
+					"year": 2024,
+					"all": 9.4,
+					"private": 10.5,
+					"privateShare": 52.7
+				},
+				{
+					"year": 2025,
+					"all": 9.8,
+					"private": 10.9,
+					"privateShare": 55.6
+				}
+			]
+		},
+		{
+			"name": "Tirol",
+			"years": [
+				{
+					"year": 2014,
+					"all": 7.6,
+					"private": 8.9,
+					"privateShare": 55.9
+				},
+				{
+					"year": 2015,
+					"all": 7.9,
+					"private": 9.0,
+					"privateShare": 57.8
+				},
+				{
+					"year": 2016,
+					"all": 8.3,
+					"private": 9.8,
+					"privateShare": 55.7
+				},
+				{
+					"year": 2017,
+					"all": 8.5,
+					"private": 9.8,
+					"privateShare": 57.5
+				},
+				{
+					"year": 2018,
+					"all": 8.7,
+					"private": 10.0,
+					"privateShare": 60.0
+				},
+				{
+					"year": 2019,
+					"all": 8.8,
+					"private": 10.0,
+					"privateShare": 59.3
+				},
+				{
+					"year": 2020,
+					"all": 9.2,
+					"private": 10.6,
+					"privateShare": 58.9
+				},
+				{
+					"year": 2021,
+					"all": 9.3,
+					"private": 11.0,
+					"privateShare": 56.2
+				},
+				{
+					"year": 2022,
+					"all": 9.9,
+					"private": 11.5,
+					"privateShare": 58.2
+				},
+				{
+					"year": 2023,
+					"all": 10.9,
+					"private": 12.6,
+					"privateShare": 61.2
+				},
+				{
+					"year": 2024,
+					"all": 11.5,
+					"private": 13.1,
+					"privateShare": 62.2
+				},
+				{
+					"year": 2025,
+					"all": 12.0,
+					"private": 14.1,
+					"privateShare": 60.5
+				}
+			]
+		},
+		{
+			"name": "Vorarlberg",
+			"years": [
+				{
+					"year": 2014,
+					"all": 7.8,
+					"private": 8.6,
+					"privateShare": 63.0
+				},
+				{
+					"year": 2015,
+					"all": 8.1,
+					"private": 8.9,
+					"privateShare": 63.0
+				},
+				{
+					"year": 2016,
+					"all": 8.3,
+					"private": 9.1,
+					"privateShare": 64.8
+				},
+				{
+					"year": 2017,
+					"all": 8.8,
+					"private": 9.8,
+					"privateShare": 64.4
+				},
+				{
+					"year": 2018,
+					"all": 9.0,
+					"private": 9.9,
+					"privateShare": 62.1
+				},
+				{
+					"year": 2019,
+					"all": 9.3,
+					"private": 10.4,
+					"privateShare": 62.6
+				},
+				{
+					"year": 2020,
+					"all": 9.6,
+					"private": 10.8,
+					"privateShare": 61.7
+				},
+				{
+					"year": 2021,
+					"all": 9.8,
+					"private": 11.0,
+					"privateShare": 62.8
+				},
+				{
+					"year": 2022,
+					"all": 10.2,
+					"private": 11.4,
+					"privateShare": 63.3
+				},
+				{
+					"year": 2023,
+					"all": 10.7,
+					"private": 12.1,
+					"privateShare": 61.9
+				},
+				{
+					"year": 2024,
+					"all": 11.3,
+					"private": 12.8,
+					"privateShare": 60.9
+				},
+				{
+					"year": 2025,
+					"all": 11.8,
+					"private": 13.3,
+					"privateShare": 62.9
+				}
+			]
+		},
+		{
+			"name": "Wien",
+			"years": [
+				{
+					"year": 2014,
+					"all": 7.2,
+					"private": 8.4,
+					"privateShare": 42.2
+				},
+				{
+					"year": 2015,
+					"all": 7.5,
+					"private": 8.7,
+					"privateShare": 42.2
+				},
+				{
+					"year": 2016,
+					"all": 7.7,
+					"private": 8.9,
+					"privateShare": 43.4
+				},
+				{
+					"year": 2017,
+					"all": 8.0,
+					"private": 9.4,
+					"privateShare": 43.7
+				},
+				{
+					"year": 2018,
+					"all": 8.3,
+					"private": 9.7,
+					"privateShare": 43.2
+				},
+				{
+					"year": 2019,
+					"all": 8.4,
+					"private": 9.9,
+					"privateShare": 43.5
+				},
+				{
+					"year": 2020,
+					"all": 8.6,
+					"private": 10.3,
+					"privateShare": 42.8
+				},
+				{
+					"year": 2021,
+					"all": 8.7,
+					"private": 10.4,
+					"privateShare": 43.2
+				},
+				{
+					"year": 2022,
+					"all": 9.1,
+					"private": 10.7,
+					"privateShare": 43.8
+				},
+				{
+					"year": 2023,
+					"all": 9.8,
+					"private": 11.8,
+					"privateShare": 44.6
+				},
+				{
+					"year": 2024,
+					"all": 10.1,
+					"private": 12.2,
+					"privateShare": 45.0
+				},
+				{
+					"year": 2025,
+					"all": 10.6,
+					"private": 12.9,
+					"privateShare": 44.6
+				}
+			]
+		},
+		{
+			"name": "Österreich",
+			"years": [
+				{
+					"year": 2014,
+					"all": 6.9,
+					"private": 8.0,
+					"privateShare": 41.4
+				},
+				{
+					"year": 2015,
+					"all": 7.1,
+					"private": 8.3,
+					"privateShare": 41.6
+				},
+				{
+					"year": 2016,
+					"all": 7.4,
+					"private": 8.6,
+					"privateShare": 42.5
+				},
+				{
+					"year": 2017,
+					"all": 7.6,
+					"private": 8.8,
+					"privateShare": 43.3
+				},
+				{
+					"year": 2018,
+					"all": 7.8,
+					"private": 9.1,
+					"privateShare": 43.2
+				},
+				{
+					"year": 2019,
+					"all": 8.0,
+					"private": 9.3,
+					"privateShare": 43.8
+				},
+				{
+					"year": 2020,
+					"all": 8.3,
+					"private": 9.6,
+					"privateShare": 43.7
+				},
+				{
+					"year": 2021,
+					"all": 8.3,
+					"private": 9.7,
+					"privateShare": 44.3
+				},
+				{
+					"year": 2022,
+					"all": 8.7,
+					"private": 10.2,
+					"privateShare": 44.2
+				},
+				{
+					"year": 2023,
+					"all": 9.4,
+					"private": 11.1,
+					"privateShare": 45.0
+				},
+				{
+					"year": 2024,
+					"all": 9.8,
+					"private": 11.6,
+					"privateShare": 45.2
+				},
+				{
+					"year": 2025,
+					"all": 10.2,
+					"private": 12.1,
+					"privateShare": 45.3
+				}
+			]
+		}
+	]
+}

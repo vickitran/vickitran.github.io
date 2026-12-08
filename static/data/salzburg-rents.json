@@ -1,0 +1,61 @@
+{
+	"unit": "Euro per m² per month, running costs (Betriebskosten) included",
+	"area": "Land Salzburg (the whole state, city included)",
+	"asked": {
+		"what": "Average asking rent in listings for private flats, VAT and running costs included. Subsidised (gemeinnützige) flats are left out.",
+		"source": "Arbeiterkammer Salzburg, yearly Wohn- und Mietpreiserhebung. Since at least 2020 calculated by WIFO from listings on immoscout24.at and willhaben.at",
+		"gaps": "AK publishes a figure every year, but only the years below could be found online. 2021 and 2022 are missing; the AK site links only the 2024 report and the 2020 PDF returns a server error. The method before 2020 is not documented in the sources found and may differ.",
+		"years": [
+			{
+				"year": 2000,
+				"value": 8.07,
+				"city": 9.67,
+				"ref": "Salzburg24, 15 April 2011 (AK: Wohnen in Salzburg wird zur Armutsfalle), quoting the AK survey"
+			},
+			{
+				"year": 2010,
+				"value": 10.68,
+				"city": 12.59,
+				"ref": "Salzburg24, 15 April 2011, quoting the AK survey"
+			},
+			{
+				"year": 2013,
+				"value": 11.4,
+				"city": 13.6,
+				"ref": "Salzburg24, 21 May 2014 and 4 November 2014, quoting the AK survey"
+			},
+			{
+				"year": 2020,
+				"value": 13.2,
+				"city": 15.6,
+				"ref": "AK Mietpreiserhebung 2024 (March 2025), comparison year; also SN, 8 April 2021"
+			},
+			{
+				"year": 2023,
+				"value": 16.6,
+				"city": 19.1,
+				"ref": "AK Mietpreiserhebung 2024 (March 2025), previous year"
+			},
+			{ "year": 2024, "value": 17.8, "city": 20.5, "ref": "AK Mietpreiserhebung 2024 (March 2025)" }
+		]
+	},
+	"paid": {
+		"what": "Average rent of main rental flats (Hauptmietwohnungen) with a net rent above zero, all tenancies: council, cooperative and private. Rent with running costs as paid to the property manager, without heating, hot water or parking.",
+		"source": "Statistik Austria, Wohnungserhebung im Mikrozensus, yearly averages, from the Tabellenband Wohnen; as republished by Landesstatistik Steiermark (Mietkosten nach Rechtsverhältnis 2014–2025)",
+		"gaps": "Sample survey, published without confidence intervals. Series break in 2021 because the survey changed. Whether VAT is included is not stated in the definition; in practice it is part of the rent paid.",
+		"years": [
+			{ "year": 2014, "value": 8.4 },
+			{ "year": 2015, "value": 8.7 },
+			{ "year": 2016, "value": 9.0 },
+			{ "year": 2017, "value": 9.2 },
+			{ "year": 2018, "value": 9.2 },
+			{ "year": 2019, "value": 9.5 },
+			{ "year": 2020, "value": 9.9 },
+			{ "year": 2021, "value": 10.1 },
+			{ "year": 2022, "value": 10.4 },
+			{ "year": 2023, "value": 11.3 },
+			{ "year": 2024, "value": 11.9 },
+			{ "year": 2025, "value": 12.2 }
+		]
+	}
+}
